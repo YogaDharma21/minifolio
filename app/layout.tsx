@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${spaceGrotesk.className} antialiased max-w-sm mx-auto bg-lime-50`}
+        className={`${spaceGrotesk.className} antialiased max-w-[430px] mx-auto bg-lime-50`}
       >
         {children}
       </body>
