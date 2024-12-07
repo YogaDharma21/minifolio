@@ -4,7 +4,7 @@ import { social } from "@/constant/data";
 import Image from "next/image";
 export default function Hero() {
   return (
-    <section className="flex flex-col items-center pt-20 mx-6">
+    <section className="flex flex-col items-center mx-6">
             <div className="w-20 h-20 border-[3px] border-black rounded-full"></div>
             <h1 className="text-2xl font-bold pt-4">Yoga Dharma</h1>
             <p className="text-xl">Fullstack Software Engineer</p>
