@@ -57,9 +57,9 @@ export default function Contact() {
                             name="email"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Email</FormLabel>
+                                    <FormLabel className='font-bold text-base'>Email</FormLabel>
                                     <FormControl>
-                                        <Input className='shadow-custom border-[3px] border-black rounded w-full h-[45px] pl-2' placeholder="shadcn" {...field} />
+                                        <Input className='shadow-custom border-[3px] border-black rounded w-full h-[45px] pl-2' placeholder="youremail@email.com" {...field} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -70,9 +70,9 @@ export default function Contact() {
                             name="message"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Message</FormLabel>
+                                    <FormLabel className='font-bold text-base'>Message</FormLabel>
                                     <FormControl>
-                                        <Textarea className='shadow-custom border-[3px] border-black rounded w-full h-[200px] pl-2' placeholder="shadcn" {...field} />
+                                        <Textarea className='shadow-custom border-[3px] border-black rounded w-full h-[200px] pl-2' placeholder="put your message for me here.." {...field} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>

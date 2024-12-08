@@ -54,7 +54,7 @@ export const workData:workType[] = [
     {
         name: "Project 1",
         slug: "project-1",
-        imageCover: "/project1.png",
+        imageCover: "/project.svg",
         link:"/work/project-1",
         tech: [
             {
@@ -70,7 +70,7 @@ export const workData:workType[] = [
     {
         name: "Project 2",
         slug: "project-2",
-        imageCover: "/project2.png",
+        imageCover: "/project.svg",
         link:"/work/project-2",
         tech: [
             {
@@ -86,7 +86,7 @@ export const workData:workType[] = [
     {
         name: "Project 3",
         slug: "project-3",
-        imageCover: "/project3.png",
+        imageCover: "/project.svg",
         link:"/work/project-3",
         tech: [
             {
@@ -101,7 +101,7 @@ export const workData:workType[] = [
     },{
         name: "Project 4",
         slug: "project-4",
-        imageCover: "/project4.png",
+        imageCover: "/project.svg",
         link:"/work/project-4",
         tech: [
             {

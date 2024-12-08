@@ -6,7 +6,9 @@ import Link from 'next/link';
 export default function Hero() {
   return (
     <section className="flex flex-col items-center mx-6 lg:mx-0">
-            <div className="w-20 h-20 border-[3px] border-black rounded-full"></div>
+            <div className="w-20 h-20 border-[3px] border-black rounded-full">
+                <Image src="/profile.svg" alt="Profile" width={200} height={200} className="w-full h-full object-cover rounded-full"/>
+            </div>
             <h1 className="text-2xl font-bold pt-4">Yoga Dharma</h1>
             <p className="text-xl">Fullstack Software Engineer</p>
             <div className="flex gap-4 pt-3">

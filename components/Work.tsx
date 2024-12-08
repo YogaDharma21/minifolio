@@ -2,6 +2,7 @@ import React from 'react'
 import { Button } from './ui/button'
 import { workData } from '@/constant/data'
 import Link from 'next/link'
+import Image from 'next/image'
 
 export default function Work() {
   return (
@@ -20,7 +21,9 @@ export default function Work() {
                             {item.tech.map((tech) => (tech.name)).join(', ')}
                         </h1>
                     </div>
-                    <div className='w-full h-48 lg:h-56 border-[3px] border-black rounded'></div>
+                    <div className='w-full h-48 lg:h-56 border-[3px] border-black rounded'>
+                        <Image src={item.imageCover} alt={item.name} width={500} height={500} className="w-full h-full object-cover"/>
+                    </div>
                     </Link>
                 </Button>
                 ))}

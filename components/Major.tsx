@@ -1,4 +1,5 @@
 import { majorData } from '@/constant/data'
+import Image from 'next/image'
 import React from 'react'
 
 export default function Major() {
@@ -11,9 +12,11 @@ export default function Major() {
             <div className='flex flex-col gap-4 items-center pt-3 w-full'>
                 {majorData.map((item) => (
                     <div className='flex gap-4 w-full' key={item.name}>
-                        <div className='rounded border-[3px] border-black w-16'></div>
+                        <div className='flex items-center justify-center bg-white rounded border-[3px] border-black w-16'>
+                        <Image src={item.icon} alt={item.name} width={32} height={32} className="w-12"/>
+                        </div>
                         <div>
-                            <h1>{item.name}</h1>
+                            <h1 className='font-bold'>{item.name}</h1>
                             <p>{item.time}</p>
                             <p className='text-black/50'>{item.department}</p>
                         </div>
