@@ -9,12 +9,26 @@ export type socialType = {
     name: string;
 }
 
-export type workData = {
+export type workType = {
     name: string;
     slug: string;
     imageCover: string;
     tech: tech[];
     link: string;
+}
+
+export type experienceType = {
+    icon: string;
+    name: string;
+    role: string;
+    time: string;
+}
+
+export type majorType = {
+    icon: string;
+    name: string;
+    time: string;
+    department: string;
 }
 
 
@@ -36,7 +50,7 @@ export const social:socialType[] = [
     }
 ]
 
-export const workData = [
+export const workData:workType[] = [
     {
         name: "Project 1",
         slug: "project-1",
@@ -104,4 +118,28 @@ export const workData = [
 
 export const workDataDetail = [
 
+]
+
+export const experienceData:experienceType[] = [
+    {
+        icon: "/balitop.svg",
+        name: "Balitop Digima Solution",
+        role: "Fullstack Developer",
+        time: "2022 - 2023"
+    }
+]
+
+export const majorData:majorType[] = [
+    {
+        icon: "/itb.svg",
+        name: "ITB STIKOM BALI",
+        time: "2024 - 2028",
+        department: "Information Technology"
+    },
+    {
+        icon: "/smkti.svg",
+        name: "SMK TI BALI GLOBAL",
+        time: "2021 - 2024",
+        department: "Software Engineering"
+    }
 ]

@@ -2,6 +2,7 @@ import React from 'react'
 import { Button } from "@/components/ui/button";
 import { social } from "@/constant/data";
 import Image from "next/image";
+import Link from 'next/link';
 export default function Hero() {
   return (
     <section className="flex flex-col items-center mx-6">
@@ -21,7 +22,11 @@ export default function Hero() {
             <div className="flex items-center flex-col gap-2 pt-3 w-full">
                 <Button className="w-full h-[45px] bg-orange-300 border-[3px] border-black text-black font-bold shadow-custom hover:text-white rounded">Download My CV</Button>
                 <div className="h-1 bg-black w-20"></div>
-                <Button className="w-full h-[45px] bg-white border-[3px] border-black text-black font-bold shadow-custom hover:text-white rounded">Email Me</Button>
+                <Button className="w-full h-[45px] bg-white border-[3px] border-black text-black font-bold shadow-custom hover:text-white rounded" asChild>
+                    <Link href="mailto:yogadharmaputra2006@gmail.com">
+                    Email Me
+                    </Link>
+                    </Button>
             </div>
         </section>
   )
