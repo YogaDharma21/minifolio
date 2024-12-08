@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from 'next/link';
 export default function Hero() {
   return (
-    <section className="flex flex-col items-center mx-6">
+    <section className="flex flex-col items-center mx-6 lg:mx-0">
             <div className="w-20 h-20 border-[3px] border-black rounded-full"></div>
             <h1 className="text-2xl font-bold pt-4">Yoga Dharma</h1>
             <p className="text-xl">Fullstack Software Engineer</p>
@@ -23,7 +23,7 @@ export default function Hero() {
                 <Button className="w-full h-[45px] bg-orange-300 border-[3px] border-black text-black font-bold shadow-custom hover:text-white rounded">Download My CV</Button>
                 <div className="h-1 bg-black w-20"></div>
                 <Button className="w-full h-[45px] bg-white border-[3px] border-black text-black font-bold shadow-custom hover:text-white rounded" asChild>
-                    <Link href="mailto:yogadharmaputra2006@gmail.com">
+                    <Link href="#contact">
                     Email Me
                     </Link>
                     </Button>

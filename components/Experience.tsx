@@ -3,7 +3,7 @@ import React from 'react'
 
 export default function Experience() {
     return (
-        <section className='flex flex-col items-center pt-10 mx-6'>
+        <section className='flex flex-col items-center pt-10 mx-6 lg:mx-0'>
             <h1 className="text-2xl font-bold pt-4">Experience</h1>
             <div className="h-1 bg-orange-300 w-20"></div>
 

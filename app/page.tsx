@@ -1,4 +1,5 @@
 import About from "@/components/About";
+import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
 import Major from "@/components/Major";
@@ -12,6 +13,7 @@ export default function Home() {
             <Work/>
             <Experience/>
             <Major/>
+            <Contact/>
         </div>
     );
 }
