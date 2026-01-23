@@ -1,32 +1,23 @@
-'use client'
-import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";
-import Hero from "@/components/Hero";
-import Major from "@/components/Major";
-import Work from "@/components/Work";
-import Lenis from "lenis";
-import { useEffect } from "react";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import Profile from "@/components/Profile";
+import Projects from "@/components/Projects";
+import Skills from "@/components/Skills";
 
-export default function Home() {
-    useEffect(()=>{
-const lenis = new Lenis();
-
-function raf(time:any) {
-  lenis.raf(time);
-  requestAnimationFrame(raf);
-}
-
-requestAnimationFrame(raf);
-    },[])
+export default function Page() {
     return (
-        <div className="py-20">
-            <Hero/>
-            <About/>
-            <Work/>
-            <Experience/>
-            <Major/>
-            <Contact/>
-        </div>
+        <>
+            <Navbar />
+            <main>
+                <Profile />
+                <Skills />
+                <Experience />
+                <Projects />
+                <Contact />
+            </main>
+            <Footer />
+        </>
     );
 }
