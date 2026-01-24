@@ -7,7 +7,7 @@ export default function Profile() {
         <section className="max-w-4xl mx-auto px-5 py-10 grid grid-cols-1 md:grid-cols-5 gap-10 items-center">
             <div className="md:col-span-3">
                 <h1 className="text-5xl md:text-6xl font-black mb-3 leading-tight text-foreground">
-                    hi yoga here.👋
+                    hey, yoga <span className="md:block">here👋</span>
                 </h1>
                 <p className="text-lg font-semibold text-accent mb-5">
                     Creative Software Developer • Indonesia 🇮🇩
