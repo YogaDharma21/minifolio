@@ -12,7 +12,7 @@ export default function Skills() {
         "Figma",
     ];
     return (
-        <section className="max-w-4xl mx-auto px-5 ">
+        <section className="max-w-4xl mx-auto px-5 pb-10">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {skills.map((skill) => (
                     <div

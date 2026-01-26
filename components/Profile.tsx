@@ -4,7 +4,7 @@ import { Button } from "./ui/button";
 
 export default function Profile() {
     return (
-        <section className="max-w-4xl mx-auto px-5 py-10 grid grid-cols-1 md:grid-cols-5 gap-10 items-center">
+        <section className="max-w-4xl mx-auto px-5 pb-5 grid grid-cols-1 md:grid-cols-5 gap-10 items-center">
             <div className="md:col-span-3">
                 <h1 className="text-5xl md:text-6xl font-black mb-3 leading-tight text-foreground">
                     hey, yoga <span className="md:block">here👋</span>
@@ -35,7 +35,7 @@ export default function Profile() {
                         className="rounded-lg bg-secondary border border-border hover:border-accent hover:bg-secondary/80 transition-all flex items-center justify-center shadow-2xl"
                     >
                         <Link
-                            href="https://github.com"
+                            href="https://github.com/YogaDharma21"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
@@ -54,7 +54,7 @@ export default function Profile() {
                         className="rounded-lg bg-secondary border border-border hover:border-accent hover:bg-secondary/80 transition-all flex items-center justify-center shadow-2xl"
                     >
                         <Link
-                            href="https://github.com"
+                            href="https://www.linkedin.com/in/ida-bagus-yoga-dharma-putra/"
                             target="_blank"
                             rel="noopener noreferrer"
                         >

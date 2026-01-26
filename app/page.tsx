@@ -10,7 +10,7 @@ export default function Page() {
     return (
         <>
             <Navbar />
-            <main>
+            <main className="py-10">
                 <Profile />
                 <Skills />
                 <Experience />

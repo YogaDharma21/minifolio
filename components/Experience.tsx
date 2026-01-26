@@ -3,7 +3,7 @@ import EducationTimeline from "./EducationTimeline";
 import ExperienceTimeline from "./ExperienceTimeline";
 export default function Experience() {
     return (
-        <section id="projects" className="max-w-4xl mx-auto px-5 py-20">
+        <section id="projects" className="max-w-4xl mx-auto px-5 py-10">
             <h2 className="text-3xl font-bold mb-8 border-l-4 border-accent pl-4">
                 Experience
             </h2>

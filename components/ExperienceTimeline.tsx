@@ -1,26 +1,6 @@
 import { Building2, Calendar, GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-
-const experiences = [
-    {
-        title: "Fullstack Web Developer",
-        program: "Community Service Program",
-        company: "Institut Teknologi dan Bisnis STIKOM Bali",
-        period: "December 2025 - Present",
-        description:
-            "Contributed to an educational digitalization initiative by developing a web-based school management system using Laravel. This project streamlined administrative processes by transitioning manual student and teacher records into an integrated digital solution, significantly improving overall efficiency",
-        technologies: ["Laravel", "MySQL", "Tabler"],
-    },
-    {
-        title: "Fullstack Web Developer",
-        program: "Internship Program",
-        company: "Balitop Digima Solutions",
-        period: "July 2022 - November 2022",
-        description:
-            "Participated in a professional internship program via SMK TI Bali Global Denpasar. During this period i specialized in building responsive websites using WordPress and Elementor. I also expanded my front-end development skills by learning React.js and utilized Canva and Figma to design engaging promotional materials.",
-        technologies: ["WordPress", "Elementor", "Canva", "React.js", "Figma"],
-    },
-];
+import { experiences } from "@/lib/data";
 
 export default function ExperienceTimeline() {
     return (

@@ -1,17 +1,5 @@
 import { Building2, Calendar } from "lucide-react";
-
-const experiences = [
-    {
-        title: "Information Technology",
-        company: "Institut Teknologi dan Bisnis STIKOM Bali",
-        period: "August 2024 - Present",
-    },
-    {
-        title: "Vocational High School",
-        company: "SMK TI Bali Global Denpasar",
-        period: "July 2021 - June 2024",
-    },
-];
+import { educations } from "@/lib/data";
 
 export default function EducationTimeline() {
     return (
@@ -19,7 +7,7 @@ export default function EducationTimeline() {
             <div className="relative ml-3">
                 <div className="absolute top-4 bottom-0 left-0 border-l-2" />
 
-                {experiences.map(({ company, period, title }, index) => (
+                {educations.map(({ company, period, title }, index) => (
                     <div className="relative pb-12 pl-8 last:pb-0" key={index}>
                         <div className="absolute top-3 left-px h-3 w-3 -translate-x-1/2 rounded-full border-2 border-primary bg-background" />
                         <div className="space-y-3">
