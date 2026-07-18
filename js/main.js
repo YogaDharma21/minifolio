@@ -7,7 +7,7 @@ const details = {
     title: 'Hi, I\'m Yoga Dharma',
     content: `
       <h2>Hi, I'm Yoga Dharma</h2>
-      <p>A 20-year-old web developer based in Bali, Indonesia 🇮🇩 who loves building clean, responsive, and user-friendly websites.</p>
+      <p>A 20-year-old web developer based in Bali, Indonesia who loves building clean, responsive, and user-friendly websites.</p>
       <p>I enjoy turning complex problems into simple, elegant solutions. Currently focused on frontend development with modern JavaScript frameworks, but I'm also comfortable working with backend technologies.</p>
     `
   },
@@ -15,7 +15,9 @@ const details = {
     title: 'About Me',
     content: `
       <h2>About Me</h2>
-      <p>20 years old, based in Bali, Indonesia 🇮🇩</p>
+      <p>20 years old, based in Bali, Indonesia</p>
+      <p>3+ years of experience in web development</p>
+      <p>Currently attending ITB Stikom Bali, studying Information Technology.</p>
       <p>Passionate about code and enjoy solving complex problems with elegant solutions. I believe in writing clean, maintainable code that makes a difference.</p>
       <p>When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or learning something new.</p>
     `
@@ -24,7 +26,7 @@ const details = {
     title: 'Profile',
     content: `
       <h2>Yoga Dharma</h2>
-      <p>20-year-old Web Developer based in Bali, Indonesia 🇮🇩</p>
+      <p>20-year-old Web Developer based in Bali, Indonesia</p>
       <p>I build digital experiences that are both beautiful and functional.</p>
       <div class="modal__tags">
         <span class="modal__tag">Frontend</span>

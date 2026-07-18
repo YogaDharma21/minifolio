@@ -201,6 +201,13 @@ img {
   font-weight: 500;
 }
 
+.info__experience {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
 /* ==========================================
    PROFILE CARD (Row 2, Col 1)
    ========================================== */
@@ -252,6 +259,13 @@ img {
   flex: 1;
   display: flex;
   align-items: center;
+}
+
+.about__education {
+  font-size: 0.7rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 8px;
 }
 
 .about__arrow {
