@@ -35,21 +35,6 @@ const details = {
       </div>
     `
   },
-  stack: {
-    title: 'Tech Stack',
-    content: `
-      <h2>Stack I Use</h2>
-      <p>Technologies and tools I work with to build modern web applications.</p>
-      <div class="modal__tags">
-        <span class="modal__tag">Laravel</span>
-        <span class="modal__tag">Express.js</span>
-        <span class="modal__tag">Next.js</span>
-        <span class="modal__tag">Python</span>
-        <span class="modal__tag">Golang</span>
-        <span class="modal__tag">Figma</span>
-      </div>
-    `
-  },
   hire: {
     title: 'Hire Me',
     content: `

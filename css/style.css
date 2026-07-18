@@ -280,32 +280,25 @@ img {
 .bento-card--stack {
   grid-column: 4;
   grid-row: 2;
+  padding: 12px;
   cursor: default;
 }
 
-.stack__label {
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  letter-spacing: 1.5px;
-  margin-bottom: 12px;
-}
-
 .stack__grid {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
-  flex-wrap: wrap;
+  height: 100%;
 }
 
 .stack__icon {
-  width: 40px;
-  height: 40px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 48px;
   transition: border-color 0.3s ease, transform 0.2s ease;
 }
 
@@ -637,13 +630,12 @@ img {
   }
 
   .stack__icon {
-    width: 36px;
-    height: 36px;
+    min-height: 52px;
   }
 
   .stack__icon svg {
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
   }
 
   .social__icon svg {
@@ -685,6 +677,10 @@ img {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .stack__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .intro__greeting {
     font-size: 1.1rem;
   }
@@ -698,13 +694,12 @@ img {
   }
 
   .stack__icon {
-    width: 34px;
-    height: 34px;
+    min-height: 56px;
   }
 
   .stack__icon svg {
-    width: 16px;
-    height: 16px;
+    width: 24px;
+    height: 24px;
   }
 
   .social__icon {
