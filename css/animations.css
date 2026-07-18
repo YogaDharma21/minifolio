@@ -13,7 +13,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bento-card,
+  .bento-card--project,
   .project__img,
+  .project__label,
   .social__icon,
   .stack__icon,
   .modal__content {
