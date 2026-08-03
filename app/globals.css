@@ -137,7 +137,7 @@
   max-width: 1100px;
   height: 100%;
   max-height: 680px;
-  border: 1px solid hsl(var(--border));
+  border: 1px solid var(--border);
   border-radius: 24px;
   padding: 10px;
   display: grid;
@@ -149,7 +149,7 @@
 
 /* Bento Card Base */
 .bento-card {
-  background: hsl(var(--card));
+  background: var(--card);
   border-radius: 16px;
   padding: 20px;
   cursor: pointer;
@@ -161,7 +161,7 @@
 }
 
 .bento-card:hover {
-  background: hsl(var(--secondary));
+  background: var(--secondary);
 }
 
 .bento-card:active {
@@ -205,7 +205,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: hsl(var(--card));
+  background: var(--card);
 }
 
 .project__label {
@@ -250,7 +250,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: hsl(var(--muted-foreground));
+  color: var(--muted-foreground);
 }
 
 /* About Card */
@@ -276,8 +276,8 @@
 }
 
 .stack__icon {
-  background: hsl(var(--background));
-  border: 1px solid hsl(var(--border));
+  background: var(--background);
+  border: 1px solid var(--border);
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -287,7 +287,7 @@
 }
 
 .stack__icon:hover {
-  border-color: hsl(var(--accent));
+  border-color: var(--accent);
   transform: translateY(-2px);
 }
 
@@ -317,20 +317,20 @@
 }
 
 .social__icon {
-  background: hsl(var(--background));
-  border: 1px solid hsl(var(--border));
+  background: var(--background);
+  border: 1px solid var(--border);
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: hsl(var(--muted-foreground));
+  color: var(--muted-foreground);
   min-height: 44px;
   transition: border-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
 }
 
 .social__icon:hover {
-  border-color: hsl(var(--accent));
-  color: hsl(var(--accent));
+  border-color: var(--accent);
+  color: var(--accent);
   transform: translateY(-2px);
 }
 
@@ -349,8 +349,8 @@
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 201;
-  background: hsl(var(--card));
-  border: 1px solid hsl(var(--border));
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 16px;
   width: 90%;
   max-width: 500px;
@@ -368,7 +368,7 @@
 }
 
 .modal__content::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
+  background: var(--border);
   border-radius: 2px;
 }
 
@@ -377,7 +377,7 @@
   border-radius: 10px;
   overflow: hidden;
   margin-bottom: 16px;
-  background: hsl(var(--background));
+  background: var(--background);
 }
 
 .modal__image img {
@@ -399,7 +399,7 @@
 
 .modal__features li {
   font-size: 0.8rem;
-  color: hsl(var(--muted-foreground));
+  color: var(--muted-foreground);
   padding: 4px 0 4px 14px;
   position: relative;
 }
@@ -412,7 +412,7 @@
   transform: translateY(-50%);
   width: 5px;
   height: 5px;
-  background: hsl(var(--accent));
+  background: var(--accent);
   border-radius: 50%;
 }
 
