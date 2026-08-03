@@ -65,9 +65,9 @@ const detailContent: Record<string, React.ReactNode> = {
         I build digital experiences that are both beautiful and functional.
       </p>
       <div className="flex flex-wrap gap-1.5">
-        <Badge variant="outline">Frontend</Badge>
-        <Badge variant="outline">Backend</Badge>
-        <Badge variant="outline">Full Stack</Badge>
+        <Badge variant="outline" className="bg-background border-border text-foreground rounded-lg h-6 px-2.5">Frontend</Badge>
+        <Badge variant="outline" className="bg-background border-border text-foreground rounded-lg h-6 px-2.5">Backend</Badge>
+        <Badge variant="outline" className="bg-background border-border text-foreground rounded-lg h-6 px-2.5">Full Stack</Badge>
       </div>
     </>
   ),
@@ -112,7 +112,7 @@ function ProjectDetail({ projectKey }: { projectKey: string }) {
       </p>
       <div className="flex flex-wrap gap-1.5 mb-2">
         {project.tags.map((tag) => (
-          <Badge key={tag} variant="outline">
+          <Badge key={tag} variant="outline" className="bg-background border-border text-foreground rounded-lg h-6 px-2.5">
             {tag}
           </Badge>
         ))}
