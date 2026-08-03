@@ -51,7 +51,7 @@ export function AboutCard({ onClick }: { onClick: () => void }) {
       className="bento-card bento-card--about"
       onClick={onClick}
     >
-      <p className="text-base font-medium leading-relaxed text-foreground flex items-center flex-1">
+      <p className="text-sm font-medium leading-relaxed text-foreground">
         Passionate about code and enjoy solving complex problems with elegant
         solutions.
       </p>
