@@ -83,7 +83,7 @@ const detailContent: Record<string, React.ReactNode> = {
       </p>
       <div className="flex gap-2.5">
         <a href="mailto:yogadharma@email.com" className="flex-1">
-          <Button className="w-full">Send Email</Button>
+          <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Send Email</Button>
         </a>
         <a
           href="https://www.linkedin.com/in/ida-bagus-yoga-dharma-putra/"
@@ -129,7 +129,7 @@ function ProjectDetail({ projectKey }: { projectKey: string }) {
           </Button>
         </a>
         <a href="#" className="flex-1">
-          <Button className="w-full">Live Demo</Button>
+          <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Live Demo</Button>
         </a>
       </div>
     </>
