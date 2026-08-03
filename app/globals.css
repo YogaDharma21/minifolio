@@ -539,6 +539,9 @@
   .project__label {
     font-size: 0.85rem;
     padding: 14px 16px;
+    background: transparent;
+    backdrop-filter: none;
+    border-radius: 0;
   }
 
   .modal__content {
