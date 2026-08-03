@@ -19,12 +19,12 @@ interface DetailModalProps {
 const detailContent: Record<string, React.ReactNode> = {
   intro: (
     <>
-      <h2 className="text-lg font-bold mb-3">Hi, I&apos;m Yoga Dharma</h2>
-      <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+      <h2 className="text-lg font-bold mb-2">Hi, I&apos;m Yoga Dharma</h2>
+      <p className="text-sm text-muted-foreground leading-snug mb-2">
         A 20-year-old web developer based in Bali, Indonesia who loves building
         clean, responsive, and user-friendly websites.
       </p>
-      <p className="text-sm text-muted-foreground leading-relaxed">
+      <p className="text-sm text-muted-foreground leading-snug">
         I enjoy turning complex problems into simple, elegant solutions.
         Currently focused on frontend development with modern JavaScript
         frameworks, but I&apos;m also comfortable working with backend
@@ -34,22 +34,22 @@ const detailContent: Record<string, React.ReactNode> = {
   ),
   about: (
     <>
-      <h2 className="text-lg font-bold mb-3">About Me</h2>
-      <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+      <h2 className="text-lg font-bold mb-2">About Me</h2>
+      <p className="text-sm text-muted-foreground leading-snug mb-2">
         20 years old, based in Bali, Indonesia
       </p>
-      <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+      <p className="text-sm text-muted-foreground leading-snug mb-2">
         3+ years of experience in web development
       </p>
-      <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+      <p className="text-sm text-muted-foreground leading-snug mb-2">
         Currently attending ITB Stikom Bali, studying Information Technology.
       </p>
-      <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+      <p className="text-sm text-muted-foreground leading-snug mb-2">
         Passionate about code and enjoy solving complex problems with elegant
         solutions. I believe in writing clean, maintainable code that makes a
         difference.
       </p>
-      <p className="text-sm text-muted-foreground leading-relaxed">
+      <p className="text-sm text-muted-foreground leading-snug">
         When I&apos;m not coding, you can find me exploring new technologies,
         contributing to open-source projects, or learning something new.
       </p>
@@ -57,11 +57,11 @@ const detailContent: Record<string, React.ReactNode> = {
   ),
   profile: (
     <>
-      <h2 className="text-lg font-bold mb-3">Yoga Dharma</h2>
-      <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+      <h2 className="text-lg font-bold mb-2">Yoga Dharma</h2>
+      <p className="text-sm text-muted-foreground leading-snug mb-2">
         20-year-old Web Developer based in Bali, Indonesia
       </p>
-      <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+      <p className="text-sm text-muted-foreground leading-snug mb-3">
         I build digital experiences that are both beautiful and functional.
       </p>
       <div className="flex flex-wrap gap-1.5">
@@ -73,15 +73,15 @@ const detailContent: Record<string, React.ReactNode> = {
   ),
   hire: (
     <>
-      <h2 className="text-lg font-bold mb-3">Have a project in mind?</h2>
-      <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+      <h2 className="text-lg font-bold mb-2">Have a project in mind?</h2>
+      <p className="text-sm text-muted-foreground leading-snug mb-2">
         I&apos;m always open to discussing new projects, creative ideas, or
         opportunities to be part of your vision.
       </p>
-      <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+      <p className="text-sm text-muted-foreground leading-snug mb-3">
         Let&apos;s build something great together.
       </p>
-      <div className="flex gap-2.5 mt-4">
+      <div className="flex gap-2.5">
         <a href="mailto:yogadharma@email.com" className="flex-1">
           <Button className="w-full">Send Email</Button>
         </a>
@@ -106,11 +106,11 @@ function ProjectDetail({ projectKey }: { projectKey: string }) {
 
   return (
     <>
-      <h2 className="text-lg font-bold mb-3">{project.title}</h2>
-      <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+      <h2 className="text-lg font-bold mb-2">{project.title}</h2>
+      <p className="text-sm text-muted-foreground leading-snug mb-3">
         {project.description}
       </p>
-      <div className="flex flex-wrap gap-1.5 mb-4">
+      <div className="flex flex-wrap gap-1.5 mb-3">
         {project.tags.map((tag) => (
           <Badge key={tag} variant="outline">
             {tag}
@@ -122,7 +122,7 @@ function ProjectDetail({ projectKey }: { projectKey: string }) {
           <li key={feature}>{feature}</li>
         ))}
       </ul>
-      <div className="flex gap-2.5 mt-4">
+      <div className="flex gap-2.5 mt-3">
         <a href="#" className="flex-1">
           <Button variant="outline" className="w-full">
             GitHub
