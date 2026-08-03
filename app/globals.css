@@ -531,6 +531,16 @@
     min-height: 180px;
   }
 
+  .bento-card--project .project__placeholder svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .project__label {
+    font-size: 0.85rem;
+    padding: 14px 16px;
+  }
+
   .modal__content {
     width: 95%;
     padding: 20px;
