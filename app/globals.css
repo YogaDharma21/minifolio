@@ -446,6 +446,7 @@
 @media (max-width: 900px) {
   .bento-wrapper {
     max-height: none;
+    height: auto;
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: auto;
   }
