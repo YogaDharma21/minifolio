@@ -583,41 +583,49 @@ img {
   .bento-card--intro {
     grid-column: 1 / -1;
     grid-row: auto;
+    order: 1;
   }
 
   .bento-card--info {
     grid-column: auto;
     grid-row: auto;
+    order: 2;
   }
 
   .bento-card--profile {
     grid-column: auto;
     grid-row: auto;
+    order: 3;
   }
 
   .bento-card--about {
     grid-column: auto;
     grid-row: auto;
+    order: 4;
   }
 
   .bento-card--stack {
     grid-column: auto;
     grid-row: auto;
+    order: 5;
   }
 
   .bento-card--hire {
     grid-column: auto;
     grid-row: auto;
+    order: 6;
   }
 
   .bento-card--social {
     grid-column: auto;
     grid-row: auto;
+    order: 7;
   }
 
   .bento-card--project {
     grid-column: auto;
     grid-row: auto;
+    order: 8;
     min-height: 160px;
   }
 
