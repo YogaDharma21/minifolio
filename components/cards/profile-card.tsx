@@ -2,16 +2,15 @@
 
 import { User } from "lucide-react"
 
-export function ProfileCard({ onClick }: { onClick: () => void }) {
+export function ProfileCard() {
   return (
-    <button
-      type="button"
-      className="bento-card bento-card--profile"
-      onClick={onClick}
-    >
+    <div className="bento-card bento-card--profile cursor-default">
       <div className="profile__placeholder">
-        <User className="size-12" />
+        <User className="size-14 opacity-50 text-muted-foreground" />
       </div>
-    </button>
+    </div>
   )
 }
+
+
+
