@@ -1,12 +1,11 @@
 import Image from "next/image";
-import { Bot } from "lucide-react";
 
 export type SubBrandId = "netflix" | "spotify" | "chatgpt" | "icloud" | "steam";
 
-const meta: Record<SubBrandId, { bg: string; icon: string | null; label: string }> = {
+const meta: Record<SubBrandId, { bg: string; icon: string; label: string }> = {
   netflix: { bg: "bg-[#E50914]", icon: "/icons/netflix.svg", label: "Netflix" },
   spotify: { bg: "bg-[#1DB954]", icon: "/icons/spotify.svg", label: "Spotify" },
-  chatgpt: { bg: "bg-[#10A37F]", icon: null, label: "ChatGPT Plus" },
+  chatgpt: { bg: "bg-[#10A37F]", icon: "/icons/openai.svg", label: "ChatGPT Plus" },
   icloud: { bg: "bg-[#0A84FF]", icon: "/icons/icloud.svg", label: "iCloud+" },
   steam: { bg: "bg-[#6E6E6E]", icon: "/icons/steam.svg", label: "Steam" },
 };
@@ -31,18 +30,14 @@ export function SubBrandIcon({
         className={`flex shrink-0 items-center justify-center ${m.bg} ${dim}`}
         title={m.label}
       >
-        {m.icon ? (
-          <Image
-            src={m.icon}
-            alt={`${m.label} logo`}
-            width={24}
-            height={24}
-            className="h-[62%] w-[62%]"
-            loading="lazy"
-          />
-        ) : (
-          <Bot size={24} className="h-[62%] w-[62%] text-white" />
-        )}
+        <Image
+          src={m.icon}
+          alt={`${m.label} logo`}
+          width={24}
+          height={24}
+          className="h-[62%] w-[62%]"
+          loading="lazy"
+        />
       </span>
     );
   }
@@ -51,11 +46,7 @@ export function SubBrandIcon({
       className={`flex shrink-0 items-center justify-center ${m.bg} ${dim}`}
       title={m.label}
     >
-      {m.icon ? (
-        <Image src={m.icon} alt={`${m.label} logo`} width={inner} height={inner} style={{ width: inner, height: inner }} loading="lazy" />
-      ) : (
-        <Bot size={inner} className="text-white" />
-      )}
+      <Image src={m.icon} alt={`${m.label} logo`} width={inner} height={inner} style={{ width: inner, height: inner }} loading="lazy" />
     </span>
   );
 }

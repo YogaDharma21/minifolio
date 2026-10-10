@@ -74,11 +74,10 @@ export default function SubKeepsPage() {
           <section>
             <h2 className="text-lg font-semibold tracking-tight">Context</h2>
             <p className="mt-2 text-base leading-relaxed text-muted-foreground">
-              SubKeeps is a mobile-first finance tracker for daily money and
-              recurring subscriptions. It holds transactions, accounts, budgets,
-              and a sub tracker with trials, billing cycles, reminders, and a
-              calendar. Recording a sub payment logs the expense at once. See
-              the live product at subkeeps.my.id.
+              SubKeeps is a finance tracker for daily money and recurring
+              subscriptions. It holds transactions, accounts, budgets, and a
+              sub tracker with trials, billing cycles, reminders, and a
+              calendar. Recording a sub payment logs the expense at once.
             </p>
           </section>
 
@@ -90,8 +89,7 @@ export default function SubKeepsPage() {
               Each sub has price, cycle, category, start date, and next billing.
               Cycles run daily, weekly, monthly, quarterly, semi-annual, and
               yearly. Trials show a trial badge and end date. Suspend keeps
-              history without future billing. Templates cover Netflix, Spotify,
-              ChatGPT, and iCloud.
+              history without future billing.
             </p>
             <div className="mt-4 overflow-hidden rounded-2xl border border-white/10">
               <SubSubscriptionsCard />
