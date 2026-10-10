@@ -13,16 +13,17 @@ const meta: Record<SubBrandId, { bg: string; icon: string | null; label: string 
 
 export function SubBrandIcon({ id, size = 32 }: { id: SubBrandId; size?: number }) {
   const m = meta[id];
-  const dim = size <= 20 ? "h-5 w-5 rounded-md" : "h-8 w-8 rounded-lg";
+  const dim = size <= 16 ? "h-4 w-4 rounded" : size <= 20 ? "h-5 w-5 rounded-md" : "h-8 w-8 rounded-lg";
+  const inner = size <= 16 ? 10 : size <= 20 ? 12 : 16;
   return (
     <span
       className={`flex shrink-0 items-center justify-center ${m.bg} ${dim}`}
       title={m.label}
     >
       {m.icon ? (
-        <Image src={m.icon} alt={`${m.label} logo`} width={16} height={16} className="h-4 w-4" loading="lazy" />
+        <Image src={m.icon} alt={`${m.label} logo`} width={inner} height={inner} style={{ width: inner, height: inner }} loading="lazy" />
       ) : (
-        <Bot size={16} className="text-white" />
+        <Bot size={inner} className="text-white" />
       )}
     </span>
   );

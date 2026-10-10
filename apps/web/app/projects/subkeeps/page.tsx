@@ -5,6 +5,7 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { GithubIcon } from "@/components/social-icons";
 import { SubSubscriptionsCard } from "@/components/sub-subscriptions-card";
+import { SubTransactionsCard } from "@/components/sub-transactions-card";
 import { SubDashboardCard } from "@/components/sub-dashboard-card";
 import { SubCalendarCard } from "@/components/sub-calendar-card";
 import { SubStatsCard } from "@/components/sub-stats-card";
@@ -94,6 +95,22 @@ export default function SubKeepsPage() {
             </p>
             <div className="mt-4 overflow-hidden rounded-2xl border border-white/10">
               <SubSubscriptionsCard />
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-lg font-semibold tracking-tight">
+              Transactions
+            </h2>
+            <p className="mt-2 text-base leading-relaxed text-muted-foreground">
+              Transactions stand alone from subscriptions. They cover expense,
+              income, and transfer across 20 plus categories and accounts such
+              as checking, savings, cash, e-wallet, and credit. Browse per
+              month, search by note or category, and export to CSV. Sub payments
+              show a Sub badge and link back to the subscription.
+            </p>
+            <div className="mt-4 overflow-hidden rounded-2xl border border-white/10">
+              <SubTransactionsCard />
             </div>
           </section>
 
