@@ -40,11 +40,11 @@ export function FocusStatsCard() {
   const shown = history.filter((s) => filter === "all" || s.tag === filter);
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-6 select-none">
+    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
       <div className="mx-auto w-full max-w-md space-y-3">
         <div className="rounded-2xl border border-white/10 bg-zinc-900 p-4 shadow-2xl">
-          <div className="flex items-center justify-between">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+          <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="whitespace-nowrap font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
               Session history
             </p>
             <div className="flex gap-1 font-mono text-[10px]">
@@ -59,7 +59,7 @@ export function FocusStatsCard() {
                   key={f.id}
                   type="button"
                   onClick={() => setFilter(f.id)}
-                  className={`rounded-md px-2 py-1 ${
+                  className={`whitespace-nowrap rounded-md px-2 py-1 ${
                     filter === f.id
                       ? "bg-zinc-100 font-bold text-zinc-900"
                       : "text-muted-foreground"
@@ -74,21 +74,21 @@ export function FocusStatsCard() {
             {shown.map((s, i) => (
               <div
                 key={`${s.title}-${i}`}
-                className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5"
+                className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 sm:px-4"
               >
-                <span className="text-xs font-bold">{s.title}</span>
-                <span className="font-mono text-[10px] text-muted-foreground">
+                <span className="truncate text-xs font-bold">{s.title}</span>
+                <span className="shrink-0 whitespace-nowrap font-mono text-[9px] text-muted-foreground sm:text-[10px]">
                   {s.meta}
                 </span>
               </div>
             ))}
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2 text-center">
-            <div className="flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs font-bold">
-              <Flame size={14} className="text-orange-400" />
+            <div className="flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 bg-white/[0.03] p-3 text-[11px] font-bold sm:text-xs">
+              <Flame size={14} className="shrink-0 text-orange-400" />
               7-day streak
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs font-bold">
+            <div className="whitespace-nowrap rounded-xl border border-white/10 bg-white/[0.03] p-3 text-[11px] font-bold sm:text-xs">
               12h this week
             </div>
           </div>
@@ -115,10 +115,10 @@ export function FocusStatsCard() {
             ].map((m) => (
               <div
                 key={m.sub}
-                className="rounded-xl border border-white/10 bg-white/[0.03] p-3"
+                className="rounded-xl border border-white/10 bg-white/[0.03] p-2 sm:p-3"
               >
-                <p className="text-sm font-bold">{m.top}</p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase text-muted-foreground">
+                <p className="whitespace-nowrap text-[13px] font-bold sm:text-sm">{m.top}</p>
+                <p className="mt-0.5 whitespace-nowrap font-mono text-[9px] uppercase text-muted-foreground sm:text-[10px]">
                   {m.sub}
                 </p>
               </div>

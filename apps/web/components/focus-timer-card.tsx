@@ -24,8 +24,8 @@ export function FocusTimerCard() {
   const breakMins = Math.max(1, Math.round(elapsed / 5 / 60));
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-6 select-none">
-      <div className="mx-auto flex w-full max-w-md flex-col items-center rounded-2xl border border-white/10 bg-zinc-900 p-6 shadow-2xl">
+    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
+      <div className="mx-auto flex w-full max-w-md flex-col items-center rounded-2xl border border-white/10 bg-zinc-900 p-4 shadow-2xl sm:p-6">
         <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
           <Clock size={12} />
           Flow {running ? "active" : ""}
@@ -43,10 +43,10 @@ export function FocusTimerCard() {
             type="button"
             onClick={() => setRunning((r) => !r)}
             aria-pressed={running}
-            className="flex items-center gap-1.5 rounded-xl bg-zinc-100 px-5 py-2.5 text-xs font-bold text-zinc-900 hover:bg-white"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-zinc-100 px-5 py-2.5 text-xs font-bold text-zinc-900 hover:bg-white"
           >
             {running ? <Pause size={14} /> : <Play size={14} />}
-            {running ? "Pause" : "Start session"}
+            {running ? "Pause" : "Start"}
           </button>
           <button
             type="button"
@@ -54,7 +54,7 @@ export function FocusTimerCard() {
               setRunning(false);
               setElapsed(1500);
             }}
-            className="flex items-center gap-1.5 rounded-xl border border-white/10 px-4 py-2.5 text-xs text-muted-foreground hover:text-foreground"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 px-4 py-2.5 text-xs text-muted-foreground hover:text-foreground"
           >
             <RotateCcw size={14} />
             Reset

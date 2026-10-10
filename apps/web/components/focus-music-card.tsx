@@ -11,7 +11,7 @@ export function FocusMusicCard() {
   const display = muted ? "Muted" : `${volume}%`;
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-6 select-none">
+    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
       <div className="mx-auto w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-4 shadow-2xl">
         <div className="flex items-center justify-between">
           <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">

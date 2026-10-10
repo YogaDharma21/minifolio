@@ -26,8 +26,8 @@ export function FocusShieldCard() {
   }
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-6 select-none">
-      <div className="mx-auto w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-6 shadow-2xl">
+    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-4 shadow-2xl sm:p-6">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-rose-500/20 bg-rose-500/10 text-rose-400">
@@ -59,7 +59,7 @@ export function FocusShieldCard() {
           {violations.map((v) => (
             <div
               key={v.match}
-              className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3"
+              className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
             >
               <div className="min-w-0 flex-1">
                 <p className="truncate text-xs font-bold">{v.match}</p>
@@ -67,6 +67,7 @@ export function FocusShieldCard() {
                   {v.sub}
                 </p>
               </div>
+              <div className="flex items-center gap-2">
               {v.kind === "app" ? (
                 <button
                   type="button"
@@ -75,7 +76,7 @@ export function FocusShieldCard() {
                       l.filter((x) => x.match !== v.match),
                     )
                   }
-                  className="flex shrink-0 items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-600/15 px-3 py-1.5 text-[11px] font-bold text-rose-400"
+                  className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-rose-500/30 bg-rose-600/15 px-3 py-1.5 text-[11px] font-bold text-rose-400"
                 >
                   <XCircle size={14} />
                   Close app
@@ -88,7 +89,7 @@ export function FocusShieldCard() {
                       l.filter((x) => x.match !== v.match),
                     )
                   }
-                  className="shrink-0 rounded-lg border border-white/10 px-3 py-1.5 font-mono text-[11px] text-muted-foreground"
+                  className="shrink-0 whitespace-nowrap rounded-lg border border-white/10 px-3 py-1.5 font-mono text-[11px] text-muted-foreground"
                 >
                   Dismiss
                 </button>
@@ -103,6 +104,7 @@ export function FocusShieldCard() {
               >
                 <X size={14} />
               </button>
+              </div>
             </div>
           ))}
           {violations.length === 0 && (
@@ -112,7 +114,7 @@ export function FocusShieldCard() {
           )}
         </div>
 
-        <div className="mt-4 flex items-center justify-end gap-2.5 border-t border-white/10 pt-3">
+        <div className="mt-4 flex flex-col gap-2 border-t border-white/10 pt-3 sm:flex-row sm:items-center sm:justify-end sm:gap-2.5">
           {violations.length === 0 ? (
             <button
               type="button"
@@ -126,14 +128,14 @@ export function FocusShieldCard() {
               <button
                 type="button"
                 onClick={() => setShieldOff((s) => !s)}
-                className="px-4 py-2 text-xs text-muted-foreground hover:text-foreground"
+                className="rounded-xl px-4 py-2.5 text-center text-xs text-muted-foreground hover:text-foreground sm:py-2 sm:text-left"
               >
                 {shieldOff ? "Enable Shield" : "Disable Shield"}
               </button>
               <button
                 type="button"
                 onClick={() => setPaused((p) => !p)}
-                className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] px-4 py-2 text-xs font-bold"
+                className="flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 bg-white/[0.05] px-4 py-2.5 text-xs font-bold sm:py-2"
               >
                 <Pause size={14} />
                 {paused ? "Resume" : "Pause Timer"}
@@ -141,7 +143,7 @@ export function FocusShieldCard() {
               <button
                 type="button"
                 onClick={() => setViolations([])}
-                className="rounded-xl bg-zinc-100 px-4 py-2 text-xs font-bold text-zinc-900"
+                className="whitespace-nowrap rounded-xl bg-zinc-100 px-4 py-2.5 text-xs font-bold text-zinc-900 sm:py-2"
               >
                 Keep Focusing
               </button>

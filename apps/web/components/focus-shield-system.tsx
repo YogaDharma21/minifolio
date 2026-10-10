@@ -12,7 +12,6 @@ const quickAdd: Array<{ label: string; tab: Tab }> = [
 ];
 
 export function FocusShieldSystem() {
-  const [shieldOn, setShieldOn] = useState(true);
   const [tab, setTab] = useState<Tab>("blocked");
   const [blocked, setBlocked] = useState([
     "twitter.com",
@@ -42,30 +41,18 @@ export function FocusShieldSystem() {
   }
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-6 select-none">
-      <div className="mx-auto w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-6 shadow-2xl">
+    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-4 shadow-2xl sm:p-6">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-900">
             <ShieldAlert size={18} />
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <p className="text-sm font-bold">Focus Shield</p>
             <p className="text-[11px] text-muted-foreground">
               Blocks distracting apps and sites during Flow.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setShieldOn((s) => !s)}
-            aria-pressed={shieldOn}
-            className={`ml-auto rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold uppercase ${
-              shieldOn
-                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-                : "border-white/10 text-muted-foreground"
-            }`}
-          >
-            {shieldOn ? "Armed" : "Off"}
-          </button>
         </div>
 
         <div className="mt-4 grid grid-cols-3 gap-1 rounded-xl bg-white/[0.03] p-1 text-center font-mono text-[10px]">
@@ -80,7 +67,7 @@ export function FocusShieldSystem() {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`rounded-lg px-2 py-1.5 ${
+              className={`whitespace-nowrap rounded-lg px-1 py-1.5 sm:px-2 ${
                 tab === t.id
                   ? "bg-zinc-100 font-bold text-zinc-900"
                   : "text-muted-foreground"
