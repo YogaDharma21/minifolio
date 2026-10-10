@@ -1,0 +1,98 @@
+import Image from "next/image";
+import { Download } from "lucide-react";
+import { IndonesiaFlag } from "@/components/indonesia-flag";
+import { TechStack } from "@/components/tech-stack";
+import { GithubIcon, LinkedinIcon } from "@/components/social-icons";
+
+export function Hero() {
+  return (
+    <section
+      id="about"
+      className="flex scroll-mt-24 flex-col gap-8 pt-10 md:flex-row md:gap-10 md:pt-14"
+    >
+      <div className="flex shrink-0 flex-col items-start gap-4">
+        <div className="relative h-[293px] w-[220px] overflow-hidden">
+          <Image
+            src="/photo.jpg"
+            alt="Portrait of Yoga Dharma"
+            fill
+            sizes="220px"
+            className="object-cover [mask-image:radial-gradient(ellipse_90%_90%_at_50%_45%,black_55%,transparent_78%)]"
+            priority
+          />
+        </div>
+        <a
+          href="/resume.pdf"
+          download="yoga-dharma-resume.pdf"
+          className="hidden w-[220px] items-center justify-center gap-2 rounded-full bg-zinc-100 px-5 py-2.5 text-sm font-medium text-zinc-900 hover:bg-white md:inline-flex"
+        >
+          <Download size={15} />
+          Download Resume
+        </a>
+      </div>
+      <div className="min-w-0">
+        <h1 className="text-2xl font-semibold tracking-tight">
+          Hi, I&apos;m Yoga Dharma
+        </h1>
+        <p className="mt-1 text-lg text-muted-foreground">Software Engineer</p>
+
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+          I work as Fullstack Web Developer at{" "}
+          <a
+            href="https://siap.stikom-bali.ac.id/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-foreground underline decoration-white/20 underline-offset-4 hover:decoration-white/60"
+          >
+            ITB Stikom Bali
+          </a>
+          .
+        </p>
+
+        <ul className="mt-6 space-y-2 text-sm">
+          <li>
+            <a
+              href="https://github.com/yogaDharma21/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground"
+            >
+              <GithubIcon />
+              github.com/yogaDharma21
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/ida-bagus-yoga-dharma-putra/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground"
+            >
+              <LinkedinIcon />
+              linkedin.com/in/ida-bagus-yoga-dharma-putra
+            </a>
+          </li>
+        </ul>
+
+        <p className="mt-6 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+          <span>1 yr experience</span>
+          <span aria-hidden="true">·</span>
+          <span className="inline-flex items-center gap-1.5">
+            Bali, Indonesia <IndonesiaFlag className="align-middle" />
+          </span>
+        </p>
+
+        <a
+          href="/resume.pdf"
+          download="yoga-dharma-resume.pdf"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-zinc-100 px-5 py-2.5 text-sm font-medium text-zinc-900 hover:bg-white md:hidden"
+        >
+          <Download size={15} />
+          Download Resume
+        </a>
+
+        <TechStack />
+      </div>
+    </section>
+  );
+}

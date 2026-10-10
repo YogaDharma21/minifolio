@@ -11,6 +11,11 @@ const fontMono = Geist_Mono({
   variable: "--font-mono",
 })
 
+export const metadata = {
+  title: "Yoga Dharma Portfolio",
+  description: "Yoga Dharma, Software Engineer from Bali, Indonesia.",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -20,10 +25,10 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
+      className={cn("dark antialiased", fontMono.variable, "font-sans", inter.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider defaultTheme="dark" enableSystem={false} forcedTheme="dark">{children}</ThemeProvider>
       </body>
     </html>
   )
