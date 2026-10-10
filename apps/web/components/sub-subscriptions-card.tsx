@@ -115,22 +115,24 @@ export function SubSubscriptionsCard() {
                 key={s.name}
                 className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5"
               >
-                <div className="flex min-w-0 items-center gap-2.5">
+                <div className="flex min-w-0 flex-1 items-center gap-2.5">
                   <SubBrandIcon id={s.id} />
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-bold">
-                      {s.name}{" "}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <p className="min-w-0 flex-1 truncate text-xs font-bold">
+                        {s.name}
+                      </p>
                       {s.status === "trial" && !isOff && (
-                        <span className="ml-1 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-muted-foreground">
+                        <span className="shrink-0 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-muted-foreground">
                           Trial
                         </span>
                       )}
                       {isOff && (
-                        <span className="ml-1 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] uppercase text-muted-foreground">
+                        <span className="shrink-0 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] uppercase text-muted-foreground">
                           Off
                         </span>
                       )}
-                    </p>
+                    </div>
                     <p className="mt-0.5 truncate font-mono text-[10px] text-muted-foreground">
                       {s.price} - {s.cycle} -{" "}
                       {isOff ? "Suspended" : (s.trialNote ?? s.renews)}
