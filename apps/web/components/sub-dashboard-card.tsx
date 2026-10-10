@@ -72,14 +72,14 @@ export function SubDashboardCard() {
           <div className="mt-3 grid grid-cols-2 gap-2">
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
               <p className="flex items-center gap-1 font-mono text-[10px] uppercase text-muted-foreground">
-                <ArrowUpRight size={12} className="text-emerald-300" />
+                <ArrowUpRight size={12} className="text-muted-foreground" />
                 Income
               </p>
               <p className="mt-1 text-sm font-bold tabular-nums">{m.income}</p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
               <p className="flex items-center gap-1 font-mono text-[10px] uppercase text-muted-foreground">
-                <ArrowDownRight size={12} className="text-red-400" />
+                <ArrowDownRight size={12} className="text-muted-foreground" />
                 Expense
               </p>
               <p className="mt-1 text-sm font-bold tabular-nums">{m.expense}</p>
@@ -92,7 +92,7 @@ export function SubDashboardCard() {
             <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
               Top categories
             </p>
-            <span className="rounded-md bg-emerald-300/15 px-2 py-1 font-mono text-[10px] font-bold text-emerald-300">
+            <span className="rounded-md bg-white/[0.06] px-2 py-1 font-mono text-[10px] font-bold text-muted-foreground">
               Subs {m.subs}
             </span>
           </div>

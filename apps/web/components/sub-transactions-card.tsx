@@ -118,7 +118,7 @@ function TxnIcon({ t }: { t: Txn }) {
   const cls = "text-muted-foreground";
   const size = 16;
   if (t.type === "transfer")
-    return <ArrowLeftRight size={size} className="text-sky-300" />;
+    return <ArrowLeftRight size={size} className="text-muted-foreground" />;
   if (t.category === "Salary") return <Briefcase size={size} className={cls} />;
   if (t.category === "Freelance") return <Laptop size={size} className={cls} />;
   if (t.category === "Food") return <UtensilsCrossed size={size} className={cls} />;
@@ -158,13 +158,13 @@ export function SubTransactionsCard() {
         <div className="mt-3 grid grid-cols-2 gap-2">
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
             <p className="font-mono text-[10px] uppercase text-muted-foreground">Income</p>
-            <p className="mt-1 text-sm font-bold tabular-nums text-emerald-300">
+            <p className="mt-1 text-sm font-bold tabular-nums text-zinc-100">
               +Rp {(income / 1000000).toFixed(2)} jt
             </p>
           </div>
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
             <p className="font-mono text-[10px] uppercase text-muted-foreground">Expense</p>
-            <p className="mt-1 text-sm font-bold tabular-nums text-red-300">
+            <p className="mt-1 text-sm font-bold tabular-nums text-zinc-100">
               -Rp {(Math.abs(expense) / 1000000).toFixed(2)} jt
             </p>
           </div>
@@ -218,7 +218,7 @@ export function SubTransactionsCard() {
                       </span>
                     )}
                     {t.type === "transfer" && (
-                      <span className="ml-1 rounded bg-sky-300/15 px-1.5 py-0.5 font-mono text-[9px] uppercase text-sky-300">
+                      <span className="ml-1 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] uppercase text-muted-foreground">
                         Transfer
                       </span>
                     )}
@@ -228,15 +228,7 @@ export function SubTransactionsCard() {
                   </p>
                 </div>
               </div>
-              <span
-                className={`shrink-0 font-mono text-[11px] font-bold tabular-nums ${
-                  t.type === "income"
-                    ? "text-emerald-300"
-                    : t.type === "transfer"
-                      ? "text-sky-300"
-                      : "text-zinc-100"
-                }`}
-              >
+              <span className="shrink-0 font-mono text-[11px] font-bold tabular-nums text-zinc-100">
                 {t.amount}
               </span>
             </div>

@@ -91,7 +91,7 @@ export function SubCalendarCard() {
                 onClick={() => setSelected(d.n as number)}
                 className={`flex aspect-square flex-col items-center justify-center gap-0.5 rounded-lg border text-xs tabular-nums ${
                   selected === d.n
-                    ? "border-emerald-300/50 bg-emerald-300/10 font-bold"
+                    ? "border-white/20 bg-white/[0.06] font-bold"
                     : "border-transparent hover:border-white/10"
                 } ${d.n === 10 ? "font-bold" : ""}`}
               >
@@ -101,9 +101,7 @@ export function SubCalendarCard() {
                     {d.subs.map((s) => (
                       <span
                         key={s}
-                        className={`h-1 w-1 rounded-full ${
-                          s === "chatgpt" ? "bg-emerald-300" : "bg-zinc-100"
-                        }`}
+                        className="h-1 w-1 rounded-full bg-zinc-100"
                       />
                     ))}
                   </span>

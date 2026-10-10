@@ -56,7 +56,7 @@ export function SubStatsCard() {
                   onClick={() => setMode(t.id)}
                   className={`rounded-md px-2 py-1 ${
                     mode === t.id
-                      ? "bg-emerald-300 font-bold text-zinc-950"
+                      ? "bg-zinc-100 font-bold text-zinc-900"
                       : "text-muted-foreground"
                   }`}
                 >
@@ -69,7 +69,7 @@ export function SubStatsCard() {
             {trend.map((t) => (
               <div key={t.m} className="flex flex-1 flex-col items-center gap-1">
                 <div
-                  className={`w-full rounded-md bg-emerald-300/80 ${t.h}`}
+                  className={`w-full rounded-md bg-zinc-100/90 ${t.h}`}
                   title={`${t.m}`}
                 />
                 <span className="font-mono text-[9px] text-muted-foreground">
@@ -87,7 +87,7 @@ export function SubStatsCard() {
                 </div>
                 <div className="mt-1 h-1.5 rounded-full bg-white/[0.06]">
                   <div
-                    className={`h-1.5 rounded-full bg-emerald-300 ${r.width}`}
+                    className={`h-1.5 rounded-full bg-zinc-100 ${r.width}`}
                   />
                 </div>
               </div>
@@ -108,7 +108,7 @@ export function SubStatsCard() {
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-bold">{b.name}</span>
                   {b.over && (
-                    <span className="rounded bg-red-400/15 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-red-300">
+                    <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-muted-foreground">
                       Over
                     </span>
                   )}
@@ -118,7 +118,7 @@ export function SubStatsCard() {
                 </p>
                 <div className="mt-2 h-1.5 rounded-full bg-white/[0.06]">
                   <div
-                    className={`h-1.5 rounded-full ${b.over ? "bg-red-400" : "bg-zinc-100"} ${b.pct}`}
+                    className={`h-1.5 rounded-full bg-zinc-100 ${b.pct}`}
                   />
                 </div>
               </div>

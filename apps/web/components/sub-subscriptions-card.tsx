@@ -98,7 +98,7 @@ export function SubSubscriptionsCard() {
                 onClick={() => setFilter(f.id)}
                 className={`rounded-md px-2 py-1 ${
                   filter === f.id
-                    ? "bg-emerald-300 font-bold text-zinc-950"
+                    ? "bg-zinc-100 font-bold text-zinc-900"
                     : "text-muted-foreground"
                 }`}
               >
@@ -121,7 +121,7 @@ export function SubSubscriptionsCard() {
                     <p className="truncate text-xs font-bold">
                       {s.name}{" "}
                       {s.status === "trial" && !isOff && (
-                        <span className="ml-1 rounded bg-emerald-300/15 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-emerald-300">
+                        <span className="ml-1 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-muted-foreground">
                           Trial
                         </span>
                       )}
