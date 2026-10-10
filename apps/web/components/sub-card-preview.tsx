@@ -4,7 +4,6 @@ import { Repeat } from "lucide-react";
 export function SubCardPreview() {
   return (
     <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 sm:aspect-[16/9] lg:aspect-[21/10]">
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-zinc-900 to-black" />
       <div className="absolute inset-0 flex items-center justify-center p-3 sm:p-6">
         <div className="w-full max-w-[260px] rounded-2xl border border-white/10 bg-zinc-900 p-3 text-left shadow-2xl sm:max-w-[320px] sm:p-4 md:max-w-[440px] md:p-6">
           <p className="font-mono text-[8px] font-bold uppercase tracking-widest text-muted-foreground sm:text-[9px] md:text-[11px]">

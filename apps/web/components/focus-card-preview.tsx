@@ -4,7 +4,6 @@ import { ShieldAlert, Timer } from "lucide-react";
 export function FocusCardPreview() {
   return (
     <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 sm:aspect-[16/9] lg:aspect-[21/10]">
-      <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 via-zinc-900 to-black" />
       <div className="absolute inset-0 flex items-center justify-center p-3 sm:p-6">
         <div className="w-full max-w-[260px] rounded-2xl border border-white/10 bg-zinc-900 p-3 text-center shadow-2xl sm:max-w-[320px] sm:p-4 md:max-w-[440px] md:p-6">
           <div className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-xl bg-zinc-100 text-zinc-900 sm:mb-2 sm:h-9 sm:w-9 md:h-11 md:w-11">
