@@ -14,6 +14,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Issues live in GitHub Issues for YogaDharma21/portfolio. See `docs/agents/issue-tracker.md`.
 
+### Triage labels
+
+Default five-role vocabulary, each label string equal to its name. See `docs/agents/triage-labels.md`.
+
 ### Domain docs
 
 Single-context layout: one GLOSSARY.md + docs/adr/ at repo root. See `docs/agents/domain.md`.
