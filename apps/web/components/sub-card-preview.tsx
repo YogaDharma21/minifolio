@@ -24,7 +24,10 @@ export function SubCardPreview() {
                 className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[10px] sm:px-3 sm:py-2 sm:text-xs md:px-4 md:py-2.5 md:text-sm"
               >
                 <span className="flex min-w-0 items-center gap-2">
-                  <SubBrandIcon id={s.id as "netflix" | "spotify" | "icloud"} size={16} />
+                  <SubBrandIcon
+                    id={s.id as "netflix" | "spotify" | "icloud"}
+                    tileClassName="h-5 w-5 rounded-md md:h-7 md:w-7 md:rounded-lg"
+                  />
                   <span className="truncate font-medium">{s.name}</span>
                 </span>
                 <span className="shrink-0 font-mono tabular-nums text-muted-foreground">

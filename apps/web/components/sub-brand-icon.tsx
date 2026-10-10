@@ -11,10 +11,41 @@ const meta: Record<SubBrandId, { bg: string; icon: string | null; label: string 
   steam: { bg: "bg-[#6E6E6E]", icon: "/icons/steam.svg", label: "Steam" },
 };
 
-export function SubBrandIcon({ id, size = 32 }: { id: SubBrandId; size?: number }) {
+export function SubBrandIcon({
+  id,
+  size = 32,
+  tileClassName,
+}: {
+  id: SubBrandId;
+  size?: number;
+  tileClassName?: string;
+}) {
   const m = meta[id];
-  const dim = size <= 16 ? "h-4 w-4 rounded" : size <= 20 ? "h-5 w-5 rounded-md" : "h-8 w-8 rounded-lg";
+  const dim =
+    tileClassName ??
+    (size <= 16 ? "h-4 w-4 rounded" : size <= 20 ? "h-5 w-5 rounded-md" : "h-8 w-8 rounded-lg");
   const inner = size <= 16 ? 10 : size <= 20 ? 12 : 16;
+  if (tileClassName) {
+    return (
+      <span
+        className={`flex shrink-0 items-center justify-center ${m.bg} ${dim}`}
+        title={m.label}
+      >
+        {m.icon ? (
+          <Image
+            src={m.icon}
+            alt={`${m.label} logo`}
+            width={24}
+            height={24}
+            className="h-[62%] w-[62%]"
+            loading="lazy"
+          />
+        ) : (
+          <Bot size={24} className="h-[62%] w-[62%] text-white" />
+        )}
+      </span>
+    );
+  }
   return (
     <span
       className={`flex shrink-0 items-center justify-center ${m.bg} ${dim}`}
