@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FocusCardPreview } from "@/components/focus-card-preview";
+import { SubCardPreview } from "@/components/sub-card-preview";
 
 const projects = [
   {
@@ -11,7 +12,7 @@ const projects = [
   {
     title: "SubKeeps",
     href: "/projects/subkeeps",
-    stack: ["Laravel", "Expo"],
+    stack: ["Next.js", "Expo"],
   },
   {
     title: "PocketChecker",
@@ -33,8 +34,10 @@ export function ProjectGrid() {
             <div className="overflow-hidden">
               {project.title === "FocusTrackers" ? (
                 <FocusCardPreview />
+              ) : project.title === "SubKeeps" ? (
+                <SubCardPreview />
               ) : (
-                <div className="aspect-[4/3] w-full bg-gradient-to-br from-zinc-800 via-zinc-900 to-black sm:aspect-[16/9] lg:aspect-[21/10]" />
+                <div className="aspect-[4/3] w-full bg-zinc-950 sm:aspect-[16/9] lg:aspect-[21/10]" />
               )}
             </div>
             <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
