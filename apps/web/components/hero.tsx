@@ -37,7 +37,7 @@ export function Hero() {
         <p className="mt-1 text-lg text-muted-foreground">Software Engineer</p>
 
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-          I work as Fullstack Web Developer at{" "}
+          Fullstack Web Developer at{" "}
           <a
             href="https://siap.stikom-bali.ac.id/"
             target="_blank"

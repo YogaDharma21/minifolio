@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 const projects = [
@@ -23,7 +24,7 @@ export function ProjectGrid() {
     <section className="mt-16 md:mt-24">
       <div className="grid grid-cols-1 gap-5">
         {projects.map((project) => (
-          <a
+          <Link
             key={project.href}
             href={project.href}
             className="group relative block overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]"
@@ -49,7 +50,7 @@ export function ProjectGrid() {
                 <ArrowUpRight size={18} className="shrink-0" />
               </span>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
     </section>

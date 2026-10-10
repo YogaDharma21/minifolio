@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
 const links = [
@@ -18,7 +19,7 @@ export function Navbar() {
         className="rounded-full border border-white/10 bg-zinc-950/80 px-6 py-3 backdrop-blur"
       >
         <div className="flex items-center justify-between gap-4">
-          <a href="/" className="truncate text-sm">
+          <Link href="/" className="truncate text-sm">
             <span className="font-medium text-foreground">Yoga Dharma</span>
             <span
               aria-hidden="true"
@@ -29,16 +30,16 @@ export function Navbar() {
             <span className="hidden text-muted-foreground sm:inline">
               Bali, Indonesia
             </span>
-          </a>
+          </Link>
           <ul className="hidden shrink-0 items-center gap-6 text-sm md:flex">
             {links.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   className="text-muted-foreground hover:text-foreground"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -58,13 +59,13 @@ export function Navbar() {
           <ul className="flex flex-col">
             {links.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className="block rounded-xl px-4 py-3 text-sm font-medium text-foreground hover:bg-white/5"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
