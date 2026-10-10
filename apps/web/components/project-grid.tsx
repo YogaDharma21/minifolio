@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FocusCardPreview } from "@/components/focus-card-preview";
 import { SubCardPreview } from "@/components/sub-card-preview";
+import { PocketCardPreview } from "@/components/pocket-card-preview";
 
 const projects = [
   {
@@ -17,7 +18,7 @@ const projects = [
   {
     title: "PocketChecker",
     href: "/projects/pocketchecker",
-    stack: ["NestJS", "Next.js"],
+    stack: ["Next.js", "Electron", "Expo"],
   },
 ];
 
@@ -36,6 +37,8 @@ export function ProjectGrid() {
                 <FocusCardPreview />
               ) : project.title === "SubKeeps" ? (
                 <SubCardPreview />
+              ) : project.title === "PocketChecker" ? (
+                <PocketCardPreview />
               ) : (
                 <div className="aspect-[4/3] w-full bg-zinc-950 sm:aspect-[16/9] lg:aspect-[21/10]" />
               )}
