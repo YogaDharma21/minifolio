@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Repeat } from "lucide-react";
+import { SubBrandIcon } from "@/components/sub-brand-icon";
 
 export function SubCardPreview() {
   return (
@@ -14,16 +15,16 @@ export function SubCardPreview() {
           </p>
           <div className="mt-2 space-y-1.5 sm:mt-3 md:mt-4 md:space-y-2">
             {[
-              { name: "Netflix", price: "Rp 186.000", dot: "bg-red-500" },
-              { name: "Spotify", price: "Rp 71.000", dot: "bg-emerald-400" },
-              { name: "iCloud+", price: "Rp 45.000", dot: "bg-sky-400" },
+              { id: "netflix", name: "Netflix", price: "Rp 186.000" },
+              { id: "spotify", name: "Spotify", price: "Rp 71.000" },
+              { id: "icloud", name: "iCloud+", price: "Rp 45.000" },
             ].map((s) => (
               <div
                 key={s.name}
                 className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[10px] sm:px-3 sm:py-2 sm:text-xs md:px-4 md:py-2.5 md:text-sm"
               >
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className={`h-2 w-2 shrink-0 rounded-full ${s.dot}`} />
+                  <SubBrandIcon id={s.id as "netflix" | "spotify" | "icloud"} size={20} />
                   <span className="truncate font-medium">{s.name}</span>
                 </span>
                 <span className="shrink-0 font-mono tabular-nums text-muted-foreground">

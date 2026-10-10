@@ -1,13 +1,28 @@
 'use client';
 
 import { useState } from "react";
+import { SubBrandIcon, type SubBrandId } from "@/components/sub-brand-icon";
+
+type BillingEvent = {
+  id: SubBrandId;
+  name: string;
+  price: string;
+  note: string;
+};
+
+const events: Record<string, BillingEvent> = {
+  netflix: { id: "netflix", name: "Netflix", price: "Rp 186.000", note: "Monthly" },
+  spotify: { id: "spotify", name: "Spotify", price: "Rp 71.000", note: "Monthly" },
+  chatgpt: { id: "chatgpt", name: "ChatGPT Plus", price: "$20.00", note: "Trial ends" },
+  icloud: { id: "icloud", name: "iCloud+", price: "Rp 45.000", note: "Monthly" },
+};
 
 const days: Array<{ n: number | null; subs: string[] }> = [
-  { n: null, value: [] } as unknown as { n: number | null; subs: string[] },
-  { n: null, value: [] } as unknown as { n: number | null; subs: string[] },
-  { n: null, value: [] } as unknown as { n: number | null; subs: string[] },
+  { n: null, subs: [] },
+  { n: null, subs: [] },
+  { n: null, subs: [] },
   { n: 1, subs: [] },
-  { n: 2, subs: ["iCloud+"] },
+  { n: 2, subs: ["icloud"] },
   { n: 3, subs: [] },
   { n: 4, subs: [] },
   { n: 5, subs: [] },
@@ -15,19 +30,19 @@ const days: Array<{ n: number | null; subs: string[] }> = [
   { n: 7, subs: [] },
   { n: 8, subs: [] },
   { n: 9, subs: [] },
-  { n: 10, subs: ["Trial"] },
+  { n: 10, subs: ["chatgpt"] },
   { n: 11, subs: [] },
   { n: 12, subs: [] },
   { n: 13, subs: [] },
-  { n: 14, subs: ["ChatGPT"] },
+  { n: 14, subs: ["chatgpt"] },
   { n: 15, subs: [] },
   { n: 16, subs: [] },
   { n: 17, subs: [] },
-  { n: 18, subs: ["Netflix"] },
+  { n: 18, subs: ["netflix"] },
   { n: 19, subs: [] },
   { n: 20, subs: [] },
   { n: 21, subs: [] },
-  { n: 22, subs: ["Spotify"] },
+  { n: 22, subs: ["spotify"] },
   { n: 23, subs: [] },
   { n: 24, subs: [] },
   { n: 25, subs: [] },
@@ -42,6 +57,10 @@ const days: Array<{ n: number | null; subs: string[] }> = [
 export function SubCalendarCard() {
   const [selected, setSelected] = useState(14);
   const active = days.find((d) => d.n === selected);
+  const activeEvents = (active?.subs ?? []).flatMap((s) => {
+    const e = events[s];
+    return e ? [e] : [];
+  });
 
   return (
     <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
@@ -83,9 +102,7 @@ export function SubCalendarCard() {
                       <span
                         key={s}
                         className={`h-1 w-1 rounded-full ${
-                          s === "Trial" || s === "ChatGPT"
-                            ? "bg-emerald-300"
-                            : "bg-zinc-100"
+                          s === "chatgpt" ? "bg-emerald-300" : "bg-zinc-100"
                         }`}
                       />
                     ))}
@@ -99,11 +116,28 @@ export function SubCalendarCard() {
           <p className="font-mono text-[10px] uppercase text-muted-foreground">
             Oct {selected}
           </p>
-          <p className="mt-0.5 text-xs font-bold">
-            {active && active.subs.length > 0
-              ? active.subs.join(", ") + " bills today"
-              : "No billing. Daily cash flow stays flat."}
-          </p>
+          {activeEvents.length > 0 ? (
+            <div className="mt-2 space-y-1.5">
+              {activeEvents.map((e) => (
+                <div
+                  key={e.id + e.name}
+                  className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-zinc-900 px-2.5 py-2"
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <SubBrandIcon id={e.id} size={20} />
+                    <span className="truncate text-xs font-bold">{e.name}</span>
+                  </span>
+                  <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">
+                    {e.price} - {e.note}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-0.5 text-xs font-bold">
+              No billing. Daily cash flow stays flat.
+            </p>
+          )}
         </div>
       </div>
     </div>

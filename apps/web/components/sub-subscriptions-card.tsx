@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import { Bell, Pause, Play } from "lucide-react";
+import { SubBrandIcon, type SubBrandId } from "@/components/sub-brand-icon";
 
 type Sub = {
+  id: SubBrandId;
   name: string;
   price: string;
   cycle: string;
-  dot: string;
   status: "active" | "trial" | "suspended";
   trialNote?: string;
   renews: string;
@@ -15,43 +16,43 @@ type Sub = {
 
 const subs: Sub[] = [
   {
+    id: "netflix",
     name: "Netflix",
     price: "Rp 186.000",
     cycle: "Monthly",
-    dot: "bg-red-500",
     status: "active",
     renews: "Renews Oct 18",
   },
   {
+    id: "spotify",
     name: "Spotify",
     price: "Rp 71.000",
     cycle: "Monthly",
-    dot: "bg-emerald-400",
     status: "active",
     renews: "Renews Oct 22",
   },
   {
+    id: "chatgpt",
     name: "ChatGPT Plus",
     price: "$20.00",
     cycle: "Monthly",
-    dot: "bg-teal-300",
     status: "trial",
     trialNote: "Trial ends Oct 14",
     renews: "Renews Oct 14",
   },
   {
+    id: "icloud",
     name: "iCloud+",
     price: "Rp 45.000",
     cycle: "Monthly",
-    dot: "bg-sky-400",
     status: "active",
     renews: "Renews Nov 02",
   },
   {
+    id: "steam",
     name: "Steam Backlog",
     price: "Rp 120.000",
     cycle: "Yearly",
-    dot: "bg-zinc-400",
     status: "suspended",
     renews: "Suspended",
   },
@@ -115,7 +116,7 @@ export function SubSubscriptionsCard() {
                 className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className={`h-8 w-8 shrink-0 rounded-lg ${s.dot}`} />
+                  <SubBrandIcon id={s.id} />
                   <div className="min-w-0">
                     <p className="truncate text-xs font-bold">
                       {s.name}{" "}
@@ -154,9 +155,6 @@ export function SubSubscriptionsCard() {
             );
           })}
         </div>
-        <p className="mt-3 rounded-xl border border-emerald-300/20 bg-emerald-300/[0.06] px-3 py-2 font-mono text-[10px] text-emerald-200">
-          Recording a payment logs the expense transaction at once.
-        </p>
       </div>
     </div>
   );

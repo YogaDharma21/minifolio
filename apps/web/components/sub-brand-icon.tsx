@@ -1,0 +1,33 @@
+import Image from "next/image";
+import { Bot } from "lucide-react";
+
+export type SubBrandId = "netflix" | "spotify" | "chatgpt" | "icloud" | "steam";
+
+const meta: Record<SubBrandId, { bg: string; icon: string | null; label: string }> = {
+  netflix: { bg: "bg-[#E50914]", icon: "/icons/netflix.svg", label: "Netflix" },
+  spotify: { bg: "bg-[#1DB954]", icon: "/icons/spotify.svg", label: "Spotify" },
+  chatgpt: { bg: "bg-[#10A37F]", icon: null, label: "ChatGPT Plus" },
+  icloud: { bg: "bg-[#0A84FF]", icon: "/icons/icloud.svg", label: "iCloud+" },
+  steam: { bg: "bg-[#6E6E6E]", icon: "/icons/steam.svg", label: "Steam" },
+};
+
+export function SubBrandIcon({ id, size = 32 }: { id: SubBrandId; size?: number }) {
+  const m = meta[id];
+  const dim = size <= 20 ? "h-5 w-5 rounded-md" : "h-8 w-8 rounded-lg";
+  return (
+    <span
+      className={`flex shrink-0 items-center justify-center ${m.bg} ${dim}`}
+      title={m.label}
+    >
+      {m.icon ? (
+        <Image src={m.icon} alt={`${m.label} logo`} width={16} height={16} className="h-4 w-4" loading="lazy" />
+      ) : (
+        <Bot size={16} className="text-white" />
+      )}
+    </span>
+  );
+}
+
+export function subBrandMeta(id: SubBrandId) {
+  return meta[id];
+}
