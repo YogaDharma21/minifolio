@@ -18,6 +18,7 @@ Single context. Words we use for the portfolio.
 | Lofi-Beats | Single curated music track in FocusTrackers. Portfolio replica shows the player with volume at 70 percent. |
 | Session history | Automatic log of Focus sessions with title, length, and timestamp. Feeds day progress, streaks, focus trend, and distraction breakdown. |
 | SubKeeps | Product name for the finance and subscription tracker. Portfolio uses SubKeeps. Icon file is `apps/web/public/subkeeps-icon.png`, copied from the Subkeep repo. Stack pills are Next.js and Expo. Live site is subkeeps.my.id. |
+| PocketChecker | Product name for the departure checklist. Portfolio uses PocketChecker. Icon file is `apps/web/public/pocketchecker-icon.png`, copied from the pocket-check repo. Stack pills are Next.js, Electron, and Expo. Live site is pocketchecker.my.id. |
 | Footer | Minimal bottom row. Holds GitHub link and LinkedIn link only. No large word, no fade, no Back to top button. |
 | Navbar | Sticky pill bar at top. Left holds name and place with no flag and links home to `/`. Right holds About Me linking to `/about` and Experience linking to `/about#experience`. On mobile the links hide behind a hamburger button that opens a dropdown panel, and the place text hides to save space. |
 | About intro | Professional first person block on the `/about` route in four short lines. Says Yoga Dharma is a software engineer based in Bali, Indonesia, enjoys turning ideas into working software, reads manga when bored, and closes with that's about it. |
