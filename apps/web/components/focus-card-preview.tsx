@@ -1,0 +1,50 @@
+import Image from "next/image";
+import { ShieldAlert, Timer } from "lucide-react";
+
+export function FocusCardPreview() {
+  return (
+    <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 sm:aspect-[16/9] lg:aspect-[21/10]">
+      <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 via-zinc-900 to-black" />
+      <div className="absolute inset-0 flex items-center justify-center p-3 sm:p-6">
+        <div className="w-full max-w-[260px] rounded-2xl border border-white/10 bg-zinc-900 p-3 text-center shadow-2xl sm:max-w-[320px] sm:p-4 md:max-w-[440px] md:p-6">
+          <div className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-xl bg-zinc-100 text-zinc-900 sm:mb-2 sm:h-9 sm:w-9 md:h-11 md:w-11">
+            <ShieldAlert size={16} className="md:hidden" />
+            <ShieldAlert size={22} className="hidden md:block" />
+          </div>
+          <p className="font-mono text-[8px] font-bold uppercase tracking-widest text-muted-foreground sm:text-[9px] md:text-[11px]">
+            Focus Shield blocked
+          </p>
+          <p className="mt-0.5 truncate text-xs font-bold sm:text-sm md:mt-1 md:text-xl">
+            youtube.com blocked
+          </p>
+          <div className="mt-2 flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-left sm:mt-3 sm:px-3 sm:py-2 md:mt-4 md:gap-3 md:px-4 md:py-3">
+            <Timer size={13} className="shrink-0 text-muted-foreground md:hidden" />
+            <Timer size={18} className="hidden shrink-0 text-muted-foreground md:block" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-mono text-[7px] uppercase text-muted-foreground sm:text-[8px] md:text-[10px]">
+                Session time remaining
+              </p>
+              <p className="font-mono text-xs font-bold sm:text-sm md:text-xl">21:34</p>
+            </div>
+            <div className="shrink-0 rounded-md bg-zinc-100 px-1.5 py-1 text-[9px] font-bold text-zinc-900 sm:px-2 sm:text-[10px] md:px-4 md:py-2 md:text-xs">
+              Keep Focusing
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute left-3 top-3 flex items-center gap-1.5 sm:left-4 sm:top-4 sm:gap-2 md:left-5 md:top-5 md:gap-2.5">
+        <Image
+          src="/focustrackers-icon.png"
+          alt="FocusTrackers app icon"
+          width={28}
+          height={28}
+          className="h-5 w-5 rounded-md sm:h-6 sm:w-6 md:h-8 md:w-8"
+          loading="lazy"
+        />
+        <span className="rounded-md border border-white/10 bg-black/50 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-widest text-zinc-300 sm:px-2 sm:text-[10px] md:px-3 md:py-1 md:text-xs">
+          Flow active
+        </span>
+      </div>
+    </div>
+  );
+}
