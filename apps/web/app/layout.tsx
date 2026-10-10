@@ -27,7 +27,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("dark antialiased", fontMono.variable, "font-sans", inter.variable)}
     >
-      <body>
+      <body suppressHydrationWarning>
         <ThemeProvider defaultTheme="dark" enableSystem={false} forcedTheme="dark">{children}</ThemeProvider>
       </body>
     </html>
