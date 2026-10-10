@@ -1,0 +1,54 @@
+import Image from "next/image";
+import { Repeat } from "lucide-react";
+
+export function SubCardPreview() {
+  return (
+    <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 sm:aspect-[16/9] lg:aspect-[21/10]">
+      <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-zinc-900 to-black" />
+      <div className="absolute inset-0 flex items-center justify-center p-3 sm:p-6">
+        <div className="w-full max-w-[260px] rounded-2xl border border-white/10 bg-zinc-900 p-3 text-left shadow-2xl sm:max-w-[320px] sm:p-4 md:max-w-[440px] md:p-6">
+          <p className="font-mono text-[8px] font-bold uppercase tracking-widest text-muted-foreground sm:text-[9px] md:text-[11px]">
+            Monthly sub spend
+          </p>
+          <p className="mt-0.5 font-mono text-lg font-bold tabular-nums sm:text-xl md:text-3xl">
+            Rp 412.000
+          </p>
+          <div className="mt-2 space-y-1.5 sm:mt-3 md:mt-4 md:space-y-2">
+            {[
+              { name: "Netflix", price: "Rp 186.000", dot: "bg-red-500" },
+              { name: "Spotify", price: "Rp 71.000", dot: "bg-emerald-400" },
+              { name: "iCloud+", price: "Rp 45.000", dot: "bg-sky-400" },
+            ].map((s) => (
+              <div
+                key={s.name}
+                className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[10px] sm:px-3 sm:py-2 sm:text-xs md:px-4 md:py-2.5 md:text-sm"
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <span className={`h-2 w-2 shrink-0 rounded-full ${s.dot}`} />
+                  <span className="truncate font-medium">{s.name}</span>
+                </span>
+                <span className="shrink-0 font-mono tabular-nums text-muted-foreground">
+                  {s.price}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="absolute left-3 top-3 flex items-center gap-1.5 sm:left-4 sm:top-4 sm:gap-2 md:left-5 md:top-5">
+        <Image
+          src="/subkeeps-icon.png"
+          alt="SubKeeps app icon"
+          width={28}
+          height={28}
+          className="h-5 w-5 rounded-md sm:h-6 sm:w-6 md:h-8 md:w-8"
+          loading="lazy"
+        />
+        <span className="flex items-center gap-1 rounded-md border border-white/10 bg-black/50 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-widest text-zinc-300 sm:px-2 sm:text-[10px] md:px-3 md:py-1 md:text-xs">
+          <Repeat size={10} />
+          6 active
+        </span>
+      </div>
+    </div>
+  );
+}
