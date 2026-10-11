@@ -26,7 +26,7 @@ const entries = [
 
 export function Experience() {
   return (
-    <section id="experience" className="mt-16 scroll-mt-24 md:mt-24">
+    <section data-reveal id="experience" className="mt-16 scroll-mt-24 md:mt-24">
       <h2 className="text-xs uppercase tracking-widest text-muted-foreground">
         Experience
       </h2>

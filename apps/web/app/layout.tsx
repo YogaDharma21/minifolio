@@ -4,6 +4,7 @@ import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SmoothScroll } from "@/components/smooth-scroll"
 import { PlayfulPress } from "@/components/playful-press"
+import { ScrollReveals } from "@/components/scroll-reveals"
 import { cn } from "@workspace/ui/lib/utils";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'})
@@ -35,6 +36,7 @@ export default function RootLayout({
             {children}
           </SmoothScroll>
           <PlayfulPress />
+          <ScrollReveals />
         </ThemeProvider>
       </body>
     </html>

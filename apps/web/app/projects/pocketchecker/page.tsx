@@ -71,7 +71,7 @@ export default function PocketCheckerPage() {
         </div>
 
         <div className="mt-10 space-y-12">
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">Context</h2>
             <p className="mt-2 text-base leading-relaxed text-muted-foreground">
               PocketChecker is a departure checklist for everyday carry. It
@@ -82,7 +82,7 @@ export default function PocketCheckerPage() {
             </p>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">
               Departure checklist
             </h2>
@@ -97,7 +97,7 @@ export default function PocketCheckerPage() {
             </div>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">
               Destination routines
             </h2>
@@ -111,7 +111,7 @@ export default function PocketCheckerPage() {
             </div>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">
               Reset, export, and share
             </h2>
@@ -125,7 +125,7 @@ export default function PocketCheckerPage() {
             </div>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">
               See more of my works
             </h2>

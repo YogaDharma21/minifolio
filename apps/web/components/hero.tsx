@@ -41,7 +41,7 @@ export function Hero() {
           />
         </div>
         <a
-          href="/resume.pdf"
+          href="/yoga-dharma-resume.pdf"
           download="yoga-dharma-resume.pdf"
           className="hidden w-[220px] items-center justify-center gap-2 rounded-full bg-zinc-100 px-5 py-2.5 text-sm font-medium text-zinc-900 hover:bg-white md:inline-flex"
         >
@@ -94,7 +94,7 @@ export function Hero() {
         </ul>
 
         <p className="hero-item mt-6 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
-          <span>1 yr experience</span>
+          <span>1 Year experience</span>
           <span aria-hidden="true">·</span>
           <span className="inline-flex items-center gap-1.5">
             Bali, Indonesia <IndonesiaFlag className="align-middle" />
@@ -102,7 +102,7 @@ export function Hero() {
         </p>
 
         <a
-          href="/resume.pdf"
+          href="/yoga-dharma-resume.pdf"
           download="yoga-dharma-resume.pdf"
           className="hero-item mt-6 inline-flex items-center gap-2 rounded-full bg-zinc-100 px-5 py-2.5 text-sm font-medium text-zinc-900 hover:bg-white md:hidden"
         >

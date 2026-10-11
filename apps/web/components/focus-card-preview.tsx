@@ -6,6 +6,8 @@ import { ShieldAlert, Timer } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
+const domains = ["youtube.com", "instagram.com", "tiktok.com", "x.com"];
+
 function formatTime(totalSeconds: number) {
   const mins = Math.floor(totalSeconds / 60);
   const secs = totalSeconds % 60;
@@ -15,19 +17,53 @@ function formatTime(totalSeconds: number) {
 export function FocusCardPreview() {
   const ref = useRef<HTMLDivElement>(null);
   const timeRef = useRef<HTMLParagraphElement>(null);
+  const domainRef = useRef<HTMLSpanElement>(null);
   const badgeRef = useRef<HTMLSpanElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
+      // The session timer ticks down forever.
       let remaining = 21 * 60 + 34;
-      const tick = () => {
+      const tick = (): void => {
         remaining -= 1;
         if (remaining < 21 * 60 + 20) remaining = 21 * 60 + 34;
-        if (timeRef.current) timeRef.current.textContent = formatTime(remaining);
+        if (timeRef.current)
+          timeRef.current.textContent = formatTime(remaining);
         gsap.delayedCall(1, tick);
       };
-      const tickCall = gsap.delayedCall(1, tick);
+      gsap.delayedCall(1, tick);
+
+      // A new blocked site slams in every few seconds.
+      let domainIndex = 0;
+      const slam = (): void => {
+        domainIndex = (domainIndex + 1) % domains.length;
+        const next = domains[domainIndex] ?? "youtube.com";
+        const card = cardRef.current;
+        if (card) {
+          gsap
+            .timeline()
+            .to(card, { scale: 0.95, duration: 0.14, ease: "power2.in" })
+            .call(() => {
+              if (domainRef.current) domainRef.current.textContent = next;
+            })
+            .to(card, { scale: 1, duration: 0.55, ease: "elastic.out(1, 0.5)" })
+            .fromTo(
+              card,
+              { x: 0 },
+              {
+                keyframes: [{ x: -7 }, { x: 6 }, { x: -3 }, { x: 0 }],
+                duration: 0.35,
+                ease: "power1.out",
+              },
+              "<"
+            );
+        } else if (domainRef.current) {
+          domainRef.current.textContent = next;
+        }
+        gsap.delayedCall(2.8, slam);
+      };
+      gsap.delayedCall(2.2, slam);
 
       gsap.to(badgeRef.current, {
         scale: 1.06,
@@ -36,17 +72,6 @@ export function FocusCardPreview() {
         yoyo: true,
         repeat: -1,
       });
-      gsap.to(cardRef.current, {
-        y: -6,
-        duration: 2.2,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1,
-      });
-
-      return () => {
-        tickCall.kill();
-      };
     },
     { scope: ref }
   );
@@ -83,7 +108,7 @@ export function FocusCardPreview() {
               Focus Shield blocked
             </p>
             <p className="mt-0.5 truncate text-xs font-bold sm:text-sm md:mt-1 md:text-xl">
-              youtube.com blocked
+              <span ref={domainRef}>youtube.com</span> blocked
             </p>
             <div className="mt-2 flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-left sm:mt-3 sm:px-3 sm:py-2 md:mt-4 md:gap-3 md:px-4 md:py-3">
               <Timer size={13} className="shrink-0 text-muted-foreground md:hidden" />
