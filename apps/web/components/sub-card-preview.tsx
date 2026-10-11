@@ -1,10 +1,42 @@
+'use client';
+
+import { useRef } from "react";
 import Image from "next/image";
 import { Repeat } from "lucide-react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 import { SubBrandIcon } from "@/components/sub-brand-icon";
 
 export function SubCardPreview() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.to(
+        ".sub-row",
+        {
+          y: -4,
+          duration: 1.6,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+          stagger: { each: 0.25, yoyo: true },
+        }
+      );
+      gsap.to(".sub-total", {
+        scale: 1.02,
+        duration: 1.8,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+        transformOrigin: "left center",
+      });
+    },
+    { scope: ref }
+  );
+
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 sm:aspect-[16/9] lg:aspect-[21/10]">
+    <div ref={ref} className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 sm:aspect-[16/9] lg:aspect-[21/10]">
       <div className="absolute inset-0 flex flex-col gap-2 p-3 sm:p-6">
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 md:gap-2">
           <Image
@@ -25,7 +57,7 @@ export function SubCardPreview() {
             <p className="font-mono text-[8px] font-bold uppercase tracking-widest text-muted-foreground sm:text-[9px] md:text-[11px]">
               Monthly sub spend
             </p>
-            <p className="mt-0.5 font-mono text-base font-bold tabular-nums sm:text-xl md:text-3xl">
+            <p className="sub-total mt-0.5 font-mono text-base font-bold tabular-nums sm:text-xl md:text-3xl">
               Rp 412.000
             </p>
             <div className="mt-1.5 space-y-1.5 sm:mt-3 md:mt-4 md:space-y-2">
@@ -36,7 +68,7 @@ export function SubCardPreview() {
               ].map((s) => (
                 <div
                   key={s.name}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-2 py-1 text-[9px] sm:px-3 sm:py-2 sm:text-xs md:px-4 md:py-2.5 md:text-sm"
+                  className="sub-row flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-2 py-1 text-[9px] sm:px-3 sm:py-2 sm:text-xs md:px-4 md:py-2.5 md:text-sm"
                 >
                   <span className="flex min-w-0 items-center gap-2">
                     <SubBrandIcon
