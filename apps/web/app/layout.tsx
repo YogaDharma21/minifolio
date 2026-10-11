@@ -31,6 +31,11 @@ export default function RootLayout({
       className={cn("dark antialiased", fontMono.variable, "font-sans", inter.variable)}
     >
       <body suppressHydrationWarning>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add('js')`,
+          }}
+        />
         <ThemeProvider defaultTheme="dark" enableSystem={false} forcedTheme="dark">
           <SmoothScroll>
             {children}

@@ -14,11 +14,23 @@ export function Hero() {
 
   useGSAP(
     () => {
-      gsap.fromTo(
-        ".hero-item",
-        { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.09, overwrite: "auto" }
-      );
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.set('.hero-item', { opacity: 1, y: 0, clearProps: 'transform' });
+        return;
+      }
+      const tween = gsap.to('.hero-item', {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        ease: 'power3.out',
+        stagger: 0.09,
+        overwrite: 'auto',
+      });
+      const fallback = setTimeout(() => {
+        gsap.set('.hero-item', { opacity: 1, y: 0, clearProps: 'transform' });
+      }, 2500);
+      tween.eventCallback('onComplete', () => clearTimeout(fallback));
+      return () => clearTimeout(fallback);
     },
     { scope: ref }
   );
