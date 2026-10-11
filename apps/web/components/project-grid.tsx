@@ -30,6 +30,7 @@ export function ProjectGrid() {
           <Link
             key={project.href}
             href={project.href}
+            data-reveal
             className="group block overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20"
           >
             <div className="overflow-hidden">

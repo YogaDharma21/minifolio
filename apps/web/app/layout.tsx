@@ -2,6 +2,9 @@ import { Geist, Geist_Mono, Inter } from "next/font/google"
 
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { SmoothScroll } from "@/components/smooth-scroll"
+import { PlayfulPress } from "@/components/playful-press"
+import { ScrollReveals } from "@/components/scroll-reveals"
 import { cn } from "@workspace/ui/lib/utils";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'})
@@ -28,7 +31,18 @@ export default function RootLayout({
       className={cn("dark antialiased", fontMono.variable, "font-sans", inter.variable)}
     >
       <body suppressHydrationWarning>
-        <ThemeProvider defaultTheme="dark" enableSystem={false} forcedTheme="dark">{children}</ThemeProvider>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add('js')`,
+          }}
+        />
+        <ThemeProvider defaultTheme="dark" enableSystem={false} forcedTheme="dark">
+          <SmoothScroll>
+            {children}
+          </SmoothScroll>
+          <PlayfulPress />
+          <ScrollReveals />
+        </ThemeProvider>
       </body>
     </html>
   )

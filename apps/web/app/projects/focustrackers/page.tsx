@@ -73,7 +73,7 @@ export default function FocusTrackersPage() {
         </div>
 
         <div className="mt-10 space-y-12">
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">Context</h2>
             <p className="mt-2 text-base leading-relaxed text-muted-foreground">
               FocusTrackers is a minimalist productivity suite built to keep
@@ -84,7 +84,7 @@ export default function FocusTrackersPage() {
             </p>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">Flow timer</h2>
             <p className="mt-2 text-base leading-relaxed text-muted-foreground">
               The timer counts up instead of down. When Flow ends, the app sets
@@ -98,7 +98,7 @@ export default function FocusTrackersPage() {
             </div>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">
               Shield system
             </h2>
@@ -115,7 +115,7 @@ export default function FocusTrackersPage() {
             </div>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">
               How blocking looks
             </h2>
@@ -131,7 +131,7 @@ export default function FocusTrackersPage() {
             </div>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">
               Built-in music
             </h2>
@@ -146,7 +146,7 @@ export default function FocusTrackersPage() {
             </div>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">
               Session history and stats
             </h2>
@@ -162,7 +162,7 @@ export default function FocusTrackersPage() {
             </div>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">
               See more of my works
             </h2>
