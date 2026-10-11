@@ -13,7 +13,7 @@ const schools = [
 
 export function Education() {
   return (
-    <section className="mt-16 md:mt-24">
+    <section data-reveal className="mt-16 md:mt-24">
       <h2 className="text-xs uppercase tracking-widest text-muted-foreground">
         Education
       </h2>

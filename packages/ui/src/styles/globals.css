@@ -129,4 +129,7 @@
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
     }
+  [data-reveal] {
+    opacity: 0;
+  }
 }

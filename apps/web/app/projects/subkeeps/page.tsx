@@ -71,7 +71,7 @@ export default function SubKeepsPage() {
         </div>
 
         <div className="mt-10 space-y-12">
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">Context</h2>
             <p className="mt-2 text-base leading-relaxed text-muted-foreground">
               SubKeeps is a finance tracker for daily money and recurring
@@ -81,7 +81,7 @@ export default function SubKeepsPage() {
             </p>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">
               Subscriptions
             </h2>
@@ -96,7 +96,7 @@ export default function SubKeepsPage() {
             </div>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">
               Transactions
             </h2>
@@ -112,7 +112,7 @@ export default function SubKeepsPage() {
             </div>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">Dashboard</h2>
             <p className="mt-2 text-base leading-relaxed text-muted-foreground">
               Home holds net worth, income versus expense, top categories, and a
@@ -124,7 +124,7 @@ export default function SubKeepsPage() {
             </div>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">
               Billing calendar
             </h2>
@@ -138,7 +138,7 @@ export default function SubKeepsPage() {
             </div>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">
               Trends and budgets
             </h2>
@@ -153,7 +153,7 @@ export default function SubKeepsPage() {
             </div>
           </section>
 
-          <section>
+          <section data-reveal>
             <h2 className="text-lg font-semibold tracking-tight">
               See more of my works
             </h2>
