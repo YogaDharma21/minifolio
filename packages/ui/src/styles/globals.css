@@ -129,29 +129,7 @@
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
     }
-  [data-reveal],
-  .hero-item,
-  .page-transition {
-    opacity: 1;
-  }
-  .js [data-reveal] {
+  [data-reveal] {
     opacity: 0;
-    transform: translateY(28px);
-  }
-  .js .hero-item {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  .js .page-transition {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .js [data-reveal],
-    .js .hero-item,
-    .js .page-transition {
-      opacity: 1;
-      transform: none;
-    }
   }
 }

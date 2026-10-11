@@ -1,7 +1,6 @@
 import { Geist, Geist_Mono, Inter } from "next/font/google"
 
 import "@workspace/ui/globals.css"
-import Script from "next/script"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SmoothScroll } from "@/components/smooth-scroll"
 import { PlayfulPress } from "@/components/playful-press"
@@ -32,9 +31,6 @@ export default function RootLayout({
       className={cn("dark antialiased", fontMono.variable, "font-sans", inter.variable)}
     >
       <body suppressHydrationWarning>
-        <Script id="js-detect" strategy="beforeInteractive">
-          {`document.documentElement.classList.add('js')`}
-        </Script>
         <ThemeProvider defaultTheme="dark" enableSystem={false} forcedTheme="dark">
           <SmoothScroll>
             {children}

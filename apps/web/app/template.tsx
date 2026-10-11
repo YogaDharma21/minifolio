@@ -9,31 +9,14 @@ export default function Template({ children }: { children: React.ReactNode }) {
 
   useGSAP(
     () => {
-      const el = ref.current;
-      if (!el) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        gsap.set(el, { opacity: 1, y: 0, clearProps: 'transform' });
-        return;
-      }
-      const tween = gsap.to(el, {
-        opacity: 1,
-        y: 0,
-        duration: 0.45,
-        ease: 'power2.out',
-        overwrite: 'auto',
-      });
-      const fallback = setTimeout(() => {
-        gsap.set(el, { opacity: 1, y: 0, clearProps: 'transform' });
-      }, 2500);
-      tween.eventCallback('onComplete', () => clearTimeout(fallback));
-      return () => clearTimeout(fallback);
+      gsap.fromTo(
+        ref.current,
+        { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', overwrite: 'auto' }
+      );
     },
     { scope: ref }
   );
 
-  return (
-    <div ref={ref} className="page-transition">
-      {children}
-    </div>
-  );
+  return <div ref={ref}>{children}</div>;
 }
