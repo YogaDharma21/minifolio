@@ -55,7 +55,7 @@ export function Hero() {
         <a
           href="/yoga-dharma-resume.pdf"
           download="yoga-dharma-resume.pdf"
-          className="hidden w-[220px] items-center justify-center gap-2 rounded-full bg-zinc-100 px-5 py-2.5 text-sm font-medium text-zinc-900 hover:bg-white md:inline-flex"
+          className="hidden w-[220px] items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 active:scale-95 md:inline-flex"
         >
           <Download size={15} />
           Download Resume
@@ -73,7 +73,7 @@ export function Hero() {
             href="https://siap.stikom-bali.ac.id/"
             target="_blank"
             rel="noreferrer"
-            className="text-foreground underline decoration-white/20 underline-offset-4 hover:decoration-white/60"
+            className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
           >
             ITB Stikom Bali
           </a>
@@ -116,7 +116,7 @@ export function Hero() {
         <a
           href="/yoga-dharma-resume.pdf"
           download="yoga-dharma-resume.pdf"
-          className="hero-item mt-6 inline-flex items-center gap-2 rounded-full bg-zinc-100 px-5 py-2.5 text-sm font-medium text-zinc-900 hover:bg-white md:hidden"
+          className="hero-item mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 active:scale-95 md:hidden"
         >
           <Download size={15} />
           Download Resume

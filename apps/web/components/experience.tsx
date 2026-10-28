@@ -34,7 +34,7 @@ export function Experience() {
         {entries.map((entry) => (
           <li
             key={`${entry.role}-${entry.place}`}
-            className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4"
+            className="rounded-2xl border border-border bg-card px-5 py-4 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)]"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="text-sm">
@@ -48,14 +48,14 @@ export function Experience() {
                   href={entry.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-muted-foreground underline decoration-white/20 underline-offset-4 hover:text-foreground"
+                  className="text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground"
                 >
                   {entry.place}
                 </a>
               </p>
               <p className="text-sm text-muted-foreground">{entry.period}</p>
             </div>
-            <p className="mt-2 inline-block rounded-md bg-white/5 px-2 py-0.5 text-xs text-muted-foreground">
+            <p className="mt-2 inline-block rounded-md bg-surface-inset px-2 py-0.5 text-xs text-muted-foreground">
               {entry.type}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

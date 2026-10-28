@@ -63,13 +63,13 @@ export function SubCalendarCard() {
   });
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
-      <div className="mx-auto w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-4 shadow-2xl sm:p-5">
+    <div className="w-full rounded-2xl border border-border bg-background p-3 select-none sm:p-6">
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-border bg-card p-4 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)] sm:p-5">
         <div className="flex items-center justify-between">
           <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
             October 2026
           </p>
-          <span className="rounded-md bg-white/[0.06] px-2 py-1 font-mono text-[10px] text-muted-foreground">
+          <span className="rounded-md border border-border bg-surface-inset px-2 py-1 font-mono text-[10px] text-muted-foreground">
             5 billings
           </span>
         </div>
@@ -89,10 +89,10 @@ export function SubCalendarCard() {
                 key={d.n}
                 type="button"
                 onClick={() => setSelected(d.n as number)}
-                className={`flex aspect-square flex-col items-center justify-center gap-0.5 rounded-lg border text-xs tabular-nums ${
+                className={`flex aspect-square flex-col items-center justify-center gap-0.5 rounded-lg border text-xs tabular-nums transition-colors ${
                   selected === d.n
-                    ? "border-white/20 bg-white/[0.06] font-bold"
-                    : "border-transparent hover:border-white/10"
+                    ? "border-primary bg-primary text-primary-foreground font-bold"
+                    : "border-transparent text-foreground hover:bg-surface"
                 } ${d.n === 10 ? "font-bold" : ""}`}
               >
                 {d.n}
@@ -101,7 +101,9 @@ export function SubCalendarCard() {
                     {d.subs.map((s) => (
                       <span
                         key={s}
-                        className="h-1 w-1 rounded-full bg-zinc-100"
+                        className={`h-1 w-1 rounded-full ${
+                          selected === d.n ? "bg-primary-foreground" : "bg-primary"
+                        }`}
                       />
                     ))}
                   </span>
@@ -110,7 +112,7 @@ export function SubCalendarCard() {
             ),
           )}
         </div>
-        <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
+        <div className="mt-3 rounded-xl border border-border bg-surface-inset px-3 py-2.5">
           <p className="font-mono text-[10px] uppercase text-muted-foreground">
             Oct {selected}
           </p>
@@ -119,7 +121,7 @@ export function SubCalendarCard() {
               {activeEvents.map((e) => (
                 <div
                   key={e.id + e.name}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-zinc-900 px-2.5 py-2"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-border bg-card px-2.5 py-2"
                 >
                   <span className="flex min-w-0 items-center gap-2">
                     <SubBrandIcon id={e.id} size={20} />

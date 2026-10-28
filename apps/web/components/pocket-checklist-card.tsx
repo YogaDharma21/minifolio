@@ -51,25 +51,25 @@ export function PocketChecklistCard() {
   }
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
-      <div className="mx-auto w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-4 shadow-2xl sm:p-5">
+    <div className="w-full rounded-2xl border border-border bg-background p-3 select-none sm:p-6">
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-border bg-card p-4 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)] sm:p-5">
         <div className="flex items-center justify-between gap-2">
           <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
             <ShieldCheck size={13} />
             Pocket status
           </p>
-          <span className="rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-[10px] font-bold text-zinc-900">
+          <span className="rounded-md bg-primary px-2 py-0.5 font-mono text-[10px] font-bold text-primary-foreground">
             {pct}%
           </span>
         </div>
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-inset">
           <div
-            className="h-full rounded-full bg-zinc-100 transition-all"
+            className="h-full rounded-full bg-emerald transition-all duration-300"
             style={{ width: `${pct}%` }}
           />
         </div>
         <p className="mt-2 text-xs font-medium">{headline(packed, total)}</p>
-        <p className="mt-0.5 font-mono text-[10px] text-muted-foreground">
+        <p className="mt-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
           {packed} of {total} packed - {total - packed} missing
         </p>
         <div className="mt-3 flex items-center justify-between gap-2">
@@ -85,10 +85,10 @@ export function PocketChecklistCard() {
                 key={f.id}
                 type="button"
                 onClick={() => setFilter(f.id)}
-                className={`rounded-md px-2 py-1 ${
+                className={`rounded-md px-2 py-1 transition-all duration-300 active:scale-95 ${
                   filter === f.id
-                    ? "bg-zinc-100 font-bold text-zinc-900"
-                    : "text-muted-foreground"
+                    ? "bg-primary font-bold text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {f.label}
@@ -98,7 +98,7 @@ export function PocketChecklistCard() {
           <button
             type="button"
             onClick={reset}
-            className="flex items-center gap-1 rounded-md border border-white/10 px-2 py-1 font-mono text-[10px] text-muted-foreground hover:text-foreground"
+            className="flex items-center gap-1 rounded-md border border-border px-2 py-1 font-mono text-[10px] text-muted-foreground transition-all duration-300 hover:bg-surface hover:text-foreground active:scale-95"
           >
             <RotateCcw size={11} />
             Reset
@@ -111,13 +111,13 @@ export function PocketChecklistCard() {
               type="button"
               onClick={() => toggle(item.name)}
               aria-pressed={item.packed}
-              className="flex w-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-left"
+              className="flex w-full items-center gap-2.5 rounded-xl border border-border bg-surface-inset px-3 py-2.5 text-left transition-colors hover:bg-surface"
             >
               <span
                 className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                   item.packed
-                    ? "border-zinc-100 bg-zinc-100 text-zinc-900"
-                    : "border-white/20 text-transparent"
+                    ? "border-emerald bg-emerald-bg text-emerald"
+                    : "border-border text-transparent"
                 }`}
               >
                 <Check size={13} strokeWidth={3} />
@@ -135,7 +135,7 @@ export function PocketChecklistCard() {
             </button>
           ))}
           {shown.length === 0 && (
-            <p className="rounded-xl border border-white/10 px-3 py-4 text-center font-mono text-[10px] text-muted-foreground">
+            <p className="rounded-xl border border-border px-3 py-4 text-center font-mono text-[10px] text-muted-foreground">
               No items match this filter.
             </p>
           )}

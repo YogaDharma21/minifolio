@@ -34,7 +34,7 @@ export default function FocusTrackersPage() {
             alt="FocusTrackers app icon"
             width={40}
             height={40}
-            className="rounded-xl border border-white/10"
+            className="rounded-xl border border-border"
             loading="lazy"
           />
           <h1 className="text-2xl font-semibold tracking-tight">
@@ -45,7 +45,7 @@ export default function FocusTrackersPage() {
           {stack.map((tech) => (
             <li
               key={tech}
-              className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-xs text-muted-foreground"
+              className="rounded-md border border-border bg-surface-inset px-2 py-0.5 text-xs text-muted-foreground"
             >
               {tech}
             </li>
@@ -56,7 +56,7 @@ export default function FocusTrackersPage() {
             href="https://www.focustrackers.my.id/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-900 hover:bg-white"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 active:scale-95"
           >
             <Globe size={15} />
             Website
@@ -65,7 +65,7 @@ export default function FocusTrackersPage() {
             href="https://github.com/YogaDharma21/focus"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-muted-foreground hover:text-foreground"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition-all duration-300 hover:bg-surface hover:text-foreground active:scale-95"
           >
             <GithubIcon />
             GitHub
@@ -93,7 +93,7 @@ export default function FocusTrackersPage() {
               minimal. Start, pause, reset, complete, log distraction, and Deep
               Focus Mode.
             </p>
-            <div className="mt-4 overflow-hidden rounded-2xl border border-white/10">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-border">
               <FocusTimerCard />
             </div>
           </section>
@@ -110,7 +110,7 @@ export default function FocusTrackersPage() {
               facebook.com, twitter.com, x.com, instagram.com, reddit.com,
               tiktok.com, and youtube.com.
             </p>
-            <div className="mt-4 overflow-hidden rounded-2xl border border-white/10">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-border">
               <FocusShieldSystem />
             </div>
           </section>
@@ -126,7 +126,7 @@ export default function FocusTrackersPage() {
               desktop as an always on top overlay, and on mobile as a
               fullscreen block. Each detection is logged as a distraction.
             </p>
-            <div className="mt-4 overflow-hidden rounded-2xl border border-white/10">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-border">
               <FocusShieldCard />
             </div>
           </section>
@@ -141,7 +141,7 @@ export default function FocusTrackersPage() {
               idle. Desktop pauses it when external audio starts, then fades it
               back in.
             </p>
-            <div className="mt-4 overflow-hidden rounded-2xl border border-white/10">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-border">
               <FocusMusicCard />
             </div>
           </section>
@@ -157,7 +157,7 @@ export default function FocusTrackersPage() {
               breakdown by category. Streaks count consecutive days with at
               least one session.
             </p>
-            <div className="mt-4 overflow-hidden rounded-2xl border border-white/10">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-border">
               <FocusStatsCard />
             </div>
           </section>
@@ -174,7 +174,7 @@ export default function FocusTrackersPage() {
                 <Link
                   key={project.href}
                   href={project.href}
-                  className="group flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 transition-colors hover:border-white/20"
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-5 py-4 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)] transition-colors hover:border-border/80"
                 >
                   <span className="text-sm font-medium">{project.title}</span>
                   <ArrowUpRight

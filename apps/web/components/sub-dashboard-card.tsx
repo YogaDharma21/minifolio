@@ -33,9 +33,9 @@ export function SubDashboardCard() {
   const m = months[month];
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
+    <div className="w-full rounded-2xl border border-border bg-background p-3 select-none sm:p-6">
       <div className="mx-auto w-full max-w-md space-y-3">
-        <div className="rounded-2xl border border-white/10 bg-zinc-900 p-4 shadow-2xl">
+        <div className="rounded-2xl border border-border bg-card p-4 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)]">
           <div className="flex items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
               <Wallet size={13} />
@@ -52,10 +52,10 @@ export function SubDashboardCard() {
                   key={t.id}
                   type="button"
                   onClick={() => setMonth(t.id)}
-                  className={`rounded-md px-2 py-1 ${
+                  className={`rounded-md px-2 py-1 transition-colors ${
                     month === t.id
-                      ? "bg-zinc-100 font-bold text-zinc-900"
-                      : "text-muted-foreground"
+                      ? "bg-primary font-bold text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {t.label}
@@ -70,16 +70,16 @@ export function SubDashboardCard() {
             {m.label} - 4 accounts
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2">
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+            <div className="rounded-xl border border-border bg-surface-inset p-3">
               <p className="flex items-center gap-1 font-mono text-[10px] uppercase text-muted-foreground">
-                <ArrowUpRight size={12} className="text-muted-foreground" />
+                <ArrowUpRight size={12} className="text-emerald" />
                 Income
               </p>
               <p className="mt-1 text-sm font-bold tabular-nums">{m.income}</p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+            <div className="rounded-xl border border-border bg-surface-inset p-3">
               <p className="flex items-center gap-1 font-mono text-[10px] uppercase text-muted-foreground">
-                <ArrowDownRight size={12} className="text-muted-foreground" />
+                <ArrowDownRight size={12} className="text-crimson" />
                 Expense
               </p>
               <p className="mt-1 text-sm font-bold tabular-nums">{m.expense}</p>
@@ -87,12 +87,12 @@ export function SubDashboardCard() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-zinc-900 p-4">
+        <div className="rounded-2xl border border-border bg-card p-4">
           <div className="flex items-center justify-between">
             <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
               Top categories
             </p>
-            <span className="rounded-md bg-white/[0.06] px-2 py-1 font-mono text-[10px] font-bold text-muted-foreground">
+            <span className="rounded-md border border-border bg-surface-inset px-2 py-1 font-mono text-[10px] font-bold text-muted-foreground">
               Subs {m.subs}
             </span>
           </div>
@@ -105,8 +105,8 @@ export function SubDashboardCard() {
                     {c.amount}
                   </span>
                 </div>
-                <div className="mt-1 h-1.5 rounded-full bg-white/[0.06]">
-                  <div className={`h-1.5 rounded-full bg-zinc-100 ${c.pct}`} />
+                <div className="mt-1 h-1.5 rounded-full bg-surface-inset">
+                  <div className={`h-1.5 rounded-full bg-primary ${c.pct}`} />
                 </div>
               </div>
             ))}

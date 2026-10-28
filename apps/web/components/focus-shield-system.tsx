@@ -41,10 +41,10 @@ export function FocusShieldSystem() {
   }
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
-      <div className="mx-auto w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-4 shadow-2xl sm:p-6">
+    <div className="w-full rounded-2xl border border-border bg-background p-3 select-none sm:p-6">
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-border bg-card p-4 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)] sm:p-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-900">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-bg text-amber">
             <ShieldAlert size={18} />
           </div>
           <div className="min-w-0 flex-1">
@@ -55,7 +55,7 @@ export function FocusShieldSystem() {
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-1 rounded-xl bg-white/[0.03] p-1 text-center font-mono text-[10px]">
+        <div className="mt-4 grid grid-cols-3 gap-1 rounded-xl bg-surface-inset p-1 text-center font-mono text-[10px]">
           {(
             [
               { id: "blocked", label: `Blocked (${blocked.length})` },
@@ -67,10 +67,10 @@ export function FocusShieldSystem() {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`whitespace-nowrap rounded-lg px-1 py-1.5 sm:px-2 ${
+              className={`whitespace-nowrap rounded-lg px-1 py-1.5 transition-all duration-300 active:scale-95 sm:px-2 ${
                 tab === t.id
-                  ? "bg-zinc-100 font-bold text-zinc-900"
-                  : "text-muted-foreground"
+                  ? "bg-primary font-bold text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {t.label}
@@ -80,21 +80,21 @@ export function FocusShieldSystem() {
 
         <div className="mt-3 space-y-2">
           {current.length === 0 && (
-            <p className="rounded-xl border border-white/10 px-4 py-3 font-mono text-[11px] text-muted-foreground">
+            <p className="rounded-xl border border-border px-4 py-3 font-mono text-[11px] text-muted-foreground">
               List is empty. Add one below.
             </p>
           )}
           {current.map((site) => (
             <div
               key={site}
-              className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5"
+              className="flex items-center justify-between rounded-xl border border-border bg-surface-inset px-4 py-2.5"
             >
               <span className="font-mono text-xs">{site}</span>
               <button
                 type="button"
                 onClick={() => removeItem(site)}
                 aria-label={`Remove ${site}`}
-                className="rounded-md p-1 text-muted-foreground hover:text-foreground"
+                className="rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
               >
                 <X size={14} />
               </button>
@@ -108,22 +108,22 @@ export function FocusShieldSystem() {
               key={item.label}
               type="button"
               onClick={() => addItem(item.label, item.tab)}
-              className="rounded-md border border-white/10 px-2 py-1 font-mono text-[11px] text-muted-foreground hover:text-foreground"
+              className="rounded-md border border-border px-2 py-1 font-mono text-[11px] text-muted-foreground transition-all duration-300 hover:bg-surface hover:text-foreground active:scale-95"
             >
               + {item.label}
             </button>
           ))}
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/10 pt-4 text-center">
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-            <p className="text-lg font-bold">{blocked.length + 9}</p>
+        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-border pt-4 text-center">
+          <div className="rounded-xl border border-border bg-surface-inset p-3">
+            <p className="text-lg font-bold tabular-nums">{blocked.length + 9}</p>
             <p className="font-mono text-[10px] uppercase text-muted-foreground">
               Sites blocked
             </p>
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-            <p className="text-lg font-bold">45m</p>
+          <div className="rounded-xl border border-border bg-surface-inset p-3">
+            <p className="text-lg font-bold tabular-nums">45m</p>
             <p className="font-mono text-[10px] uppercase text-muted-foreground">
               Focus saved
             </p>
