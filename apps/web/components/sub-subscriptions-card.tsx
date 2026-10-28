@@ -78,8 +78,8 @@ export function SubSubscriptionsCard() {
   }
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
-      <div className="mx-auto w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-4 shadow-2xl sm:p-5">
+    <div className="w-full rounded-2xl border border-border bg-background p-3 select-none sm:p-6">
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-border bg-card p-4 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)] sm:p-5">
         <div className="flex items-center justify-between gap-2">
           <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
             Subscriptions
@@ -96,10 +96,10 @@ export function SubSubscriptionsCard() {
                 key={f.id}
                 type="button"
                 onClick={() => setFilter(f.id)}
-                className={`rounded-md px-2 py-1 ${
+                className={`rounded-md px-2 py-1 transition-colors ${
                   filter === f.id
-                    ? "bg-zinc-100 font-bold text-zinc-900"
-                    : "text-muted-foreground"
+                    ? "bg-primary font-bold text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {f.label}
@@ -113,7 +113,7 @@ export function SubSubscriptionsCard() {
             return (
               <div
                 key={s.name}
-                className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5"
+                className="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface-inset px-3 py-2.5"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-2.5">
                   <SubBrandIcon id={s.id} />
@@ -123,12 +123,12 @@ export function SubSubscriptionsCard() {
                         {s.name}
                       </p>
                       {s.status === "trial" && !isOff && (
-                        <span className="shrink-0 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-muted-foreground">
+                        <span className="shrink-0 rounded bg-amber-bg px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-amber">
                           Trial
                         </span>
                       )}
                       {isOff && (
-                        <span className="shrink-0 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] uppercase text-muted-foreground">
+                        <span className="shrink-0 rounded bg-surface px-1.5 py-0.5 font-mono text-[9px] uppercase text-muted-foreground">
                           Off
                         </span>
                       )}
@@ -148,7 +148,7 @@ export function SubSubscriptionsCard() {
                     type="button"
                     onClick={() => toggleSuspend(s.name)}
                     aria-label={isOff ? `Resume ${s.name}` : `Suspend ${s.name}`}
-                    className="rounded-lg border border-white/10 p-1.5 text-muted-foreground hover:text-foreground"
+                    className="rounded-lg border border-border bg-surface-inset p-1.5 text-muted-foreground hover:bg-surface hover:text-foreground transition-colors"
                   >
                     {isOff ? <Play size={13} /> : <Pause size={13} />}
                   </button>

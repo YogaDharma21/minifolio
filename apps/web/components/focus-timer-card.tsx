@@ -24,9 +24,9 @@ export function FocusTimerCard() {
   const breakMins = Math.max(1, Math.round(elapsed / 5 / 60));
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
-      <div className="mx-auto flex w-full max-w-md flex-col items-center rounded-2xl border border-white/10 bg-zinc-900 p-4 shadow-2xl sm:p-6">
-        <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+    <div className="w-full rounded-2xl border border-border bg-background p-3 select-none sm:p-6">
+      <div className="mx-auto flex w-full max-w-md flex-col items-center rounded-2xl border border-border bg-card p-4 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)] sm:p-6">
+        <div className="flex items-center gap-2 rounded-full border border-border bg-surface-inset px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
           <Clock size={12} />
           Flow {running ? "active" : ""}
         </div>
@@ -34,7 +34,7 @@ export function FocusTimerCard() {
           {formatTime(elapsed)}
         </p>
         <p className="mt-1 text-sm text-muted-foreground">Deep work</p>
-        <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] text-muted-foreground">
+        <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-border bg-surface-inset px-3 py-1.5 font-mono text-[11px] text-muted-foreground">
           <Calculator size={13} />
           Calculated break: {breakMins} min
         </div>
@@ -43,7 +43,7 @@ export function FocusTimerCard() {
             type="button"
             onClick={() => setRunning((r) => !r)}
             aria-pressed={running}
-            className="flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-zinc-100 px-5 py-2.5 text-xs font-bold text-zinc-900 hover:bg-white"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 active:scale-95"
           >
             {running ? <Pause size={14} /> : <Play size={14} />}
             {running ? "Pause" : "Start"}
@@ -54,7 +54,7 @@ export function FocusTimerCard() {
               setRunning(false);
               setElapsed(1500);
             }}
-            className="flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 px-4 py-2.5 text-xs text-muted-foreground hover:text-foreground"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-border px-4 py-2.5 text-xs text-muted-foreground transition-all duration-300 hover:bg-surface hover:text-foreground active:scale-95"
           >
             <RotateCcw size={14} />
             Reset

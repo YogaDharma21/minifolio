@@ -32,7 +32,7 @@ export default function PocketCheckerPage() {
             alt="PocketChecker app icon"
             width={40}
             height={40}
-            className="rounded-xl border border-white/10"
+            className="rounded-xl border border-border"
             loading="lazy"
           />
           <h1 className="text-2xl font-semibold tracking-tight">
@@ -43,7 +43,7 @@ export default function PocketCheckerPage() {
           {stack.map((tech) => (
             <li
               key={tech}
-              className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-xs text-muted-foreground"
+              className="rounded-md border border-border bg-surface-inset px-2 py-0.5 text-xs text-muted-foreground"
             >
               {tech}
             </li>
@@ -54,7 +54,7 @@ export default function PocketCheckerPage() {
             href="https://www.pocketchecker.my.id/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-900 hover:bg-white"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 active:scale-95"
           >
             <Globe size={15} />
             Website
@@ -63,7 +63,7 @@ export default function PocketCheckerPage() {
             href="https://github.com/YogaDharma21/pocket-check"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-muted-foreground hover:text-foreground"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition-all duration-300 hover:bg-surface hover:text-foreground active:scale-95"
           >
             <GithubIcon />
             GitHub
@@ -92,7 +92,7 @@ export default function PocketCheckerPage() {
               100 percent the app says you are ready to leave. Filters split
               all, missing, and packed.
             </p>
-            <div className="mt-4 overflow-hidden rounded-2xl border border-white/10">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-border">
               <PocketChecklistCard />
             </div>
           </section>
@@ -106,7 +106,7 @@ export default function PocketCheckerPage() {
               Campus holds class gear. Travel holds trip gear. Pick a routine
               to see its items and description.
             </p>
-            <div className="mt-4 overflow-hidden rounded-2xl border border-white/10">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-border">
               <PocketRoutinesCard />
             </div>
           </section>
@@ -120,7 +120,7 @@ export default function PocketCheckerPage() {
               Export copies the list as Markdown or JSON. Share copies a link
               with the list packed into an import parameter.
             </p>
-            <div className="mt-4 overflow-hidden rounded-2xl border border-white/10">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-border">
               <PocketScheduleCard />
             </div>
           </section>
@@ -137,7 +137,7 @@ export default function PocketCheckerPage() {
                 <Link
                   key={project.href}
                   href={project.href}
-                  className="group flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 transition-colors hover:border-white/20"
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-5 py-4 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)] transition-colors hover:border-border/80"
                 >
                   <span className="text-sm font-medium">{project.title}</span>
                   <ArrowUpRight

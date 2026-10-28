@@ -11,8 +11,8 @@ export function FocusMusicCard() {
   const display = muted ? "Muted" : `${volume}%`;
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
-      <div className="mx-auto w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-4 shadow-2xl">
+    <div className="w-full rounded-2xl border border-border bg-background p-3 select-none sm:p-6">
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-border bg-card p-4 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)]">
         <div className="flex items-center justify-between">
           <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
             Lofi-Beats
@@ -21,8 +21,8 @@ export function FocusMusicCard() {
             Chill vibes
           </p>
         </div>
-        <div className="mt-3 flex items-center gap-3 rounded-2xl bg-white/[0.03] p-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-zinc-100 text-zinc-900">
+        <div className="mt-3 flex items-center gap-3 rounded-2xl bg-surface-inset p-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-bg text-blue">
             <Disc3 size={18} className={playing ? "animate-spin" : ""} />
           </div>
           <div className="min-w-0 flex-1">
@@ -36,7 +36,7 @@ export function FocusMusicCard() {
             onClick={() => setPlaying((p) => !p)}
             aria-pressed={playing}
             aria-label={playing ? "Pause music" : "Play music"}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-zinc-100 text-zinc-900"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 active:scale-95"
           >
             {playing ? <Pause size={16} /> : <Play size={16} />}
           </button>
@@ -57,14 +57,14 @@ export function FocusMusicCard() {
                 setMuted(false);
               }}
               aria-label="Music volume"
-              className="w-full accent-white"
+              className="w-full accent-primary"
             />
             <button
               type="button"
               onClick={() => setMuted((m) => !m)}
               aria-pressed={muted}
               aria-label={muted ? "Unmute" : "Mute"}
-              className="rounded-md p-1.5 text-muted-foreground hover:text-foreground"
+              className="rounded-md p-1.5 text-muted-foreground transition-colors hover:text-foreground"
             >
               {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
             </button>
