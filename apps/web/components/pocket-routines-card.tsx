@@ -83,8 +83,8 @@ export function PocketRoutinesCard() {
   const ActiveIcon = icons[active.id] ?? Briefcase;
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
-      <div className="mx-auto w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-4 shadow-2xl sm:p-5">
+    <div className="w-full rounded-2xl border border-border bg-background p-3 select-none sm:p-6">
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-border bg-card p-4 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)] sm:p-5">
         <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
           Destinations
         </p>
@@ -98,17 +98,17 @@ export function PocketRoutinesCard() {
                 type="button"
                 onClick={() => setSelected(r.id)}
                 aria-pressed={isActive}
-                className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-3 ${
+                className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-3 transition-colors ${
                   isActive
-                    ? "border-zinc-100 bg-zinc-100 text-zinc-900"
-                    : "border-white/10 bg-white/[0.03] text-muted-foreground"
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-surface-inset text-muted-foreground hover:bg-surface hover:text-foreground"
                 }`}
               >
                 <Icon size={16} />
                 <span className="text-xs font-bold">{r.name}</span>
                 <span
                   className={`font-mono text-[10px] ${
-                    isActive ? "text-zinc-600" : "text-muted-foreground"
+                    isActive ? "text-primary-foreground/80" : "text-muted-foreground"
                   }`}
                 >
                   {r.items.length} items
@@ -117,9 +117,9 @@ export function PocketRoutinesCard() {
             );
           })}
         </div>
-        <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+        <div className="mt-3 rounded-xl border border-border bg-surface-inset p-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-900">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface text-foreground">
               <ActiveIcon size={15} />
             </span>
             <div className="min-w-0 flex-1">
@@ -127,7 +127,7 @@ export function PocketRoutinesCard() {
                 <p className="truncate text-xs font-bold">
                   {active.name} routine
                 </p>
-                <span className="shrink-0 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-muted-foreground">
+                <span className="shrink-0 rounded bg-surface px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-muted-foreground">
                   {active.items.length} items
                 </span>
               </div>
@@ -142,9 +142,9 @@ export function PocketRoutinesCard() {
               return (
                 <li
                   key={name}
-                  className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-zinc-950 px-3 py-2"
+                  className="flex items-center gap-2.5 rounded-xl border border-border bg-card px-3 py-2"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] text-muted-foreground">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground">
                     <ItemIcon size={14} />
                   </span>
                   <span className="min-w-0 flex-1 truncate text-xs font-medium">

@@ -54,19 +54,19 @@ export function PocketScheduleCard() {
   }
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-zinc-950 p-3 select-none sm:p-6">
-      <div className="mx-auto w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-4 shadow-2xl sm:p-5">
+    <div className="w-full rounded-2xl border border-border bg-background p-3 select-none sm:p-6">
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-border bg-card p-4 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)] sm:p-5">
         <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
           <Clock size={13} />
           Auto reset
         </p>
-        <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
+        <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-border bg-surface-inset px-3 py-2.5">
           <span className="text-xs font-bold">Reset time</span>
           <input
             type="time"
             value={time}
             onChange={(e) => setTime(e.target.value)}
-            className="rounded-md border border-white/10 bg-zinc-950 px-2 py-1 font-mono text-xs"
+            className="rounded-md border border-border bg-card px-2 py-1 font-mono text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
           />
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
@@ -78,10 +78,10 @@ export function PocketScheduleCard() {
                 type="button"
                 onClick={() => toggleDay(d.id)}
                 aria-pressed={on}
-                className={`rounded-md px-2 py-1 font-mono text-[10px] ${
+                className={`rounded-md px-2 py-1 font-mono text-[10px] transition-colors ${
                   on
-                    ? "bg-zinc-100 font-bold text-zinc-900"
-                    : "border border-white/10 text-muted-foreground"
+                    ? "bg-primary font-bold text-primary-foreground"
+                    : "border border-border text-muted-foreground hover:bg-surface hover:text-foreground"
                 }`}
               >
                 {d.label}
@@ -109,10 +109,10 @@ export function PocketScheduleCard() {
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className={`rounded-md px-2 py-1 ${
+                className={`rounded-md px-2 py-1 transition-colors ${
                   tab === t.id
-                    ? "bg-zinc-100 font-bold text-zinc-900"
-                    : "text-muted-foreground"
+                    ? "bg-primary font-bold text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {t.label}
@@ -120,13 +120,13 @@ export function PocketScheduleCard() {
             ))}
           </div>
         </div>
-        <pre className="mt-2 overflow-x-auto rounded-xl border border-white/10 bg-zinc-950 p-3 font-mono text-[11px] leading-relaxed text-muted-foreground">
+        <pre className="mt-2 overflow-x-auto rounded-xl border border-border bg-surface-inset p-3 font-mono text-[11px] leading-relaxed text-muted-foreground">
           {textFor(tab)}
         </pre>
         <button
           type="button"
           onClick={copy}
-          className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl bg-zinc-100 px-4 py-2.5 text-xs font-bold text-zinc-900 hover:bg-white"
+          className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground transition-opacity hover:opacity-90 active:scale-95"
         >
           <Check size={14} />
           {copied ? "Copied" : "Copy"}

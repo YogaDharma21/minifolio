@@ -21,7 +21,7 @@ export function Education() {
         {schools.map((school) => (
           <li
             key={school.name}
-            className="flex flex-wrap items-baseline justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4"
+            className="flex flex-wrap items-baseline justify-between gap-2 rounded-2xl border border-border bg-card px-5 py-4 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)]"
           >
             <p className="text-sm">
               <span className="font-medium text-foreground">{school.name}</span>

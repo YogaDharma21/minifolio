@@ -26,7 +26,7 @@ export function TechStack() {
                 className="opacity-60 transition-opacity group-hover:opacity-100"
               />
             </span>
-            <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-zinc-900 px-2 py-1 text-xs text-zinc-100 opacity-0 transition-opacity group-hover:opacity-100">
+            <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-card px-2 py-1 text-xs text-foreground opacity-0 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)] transition-opacity group-hover:opacity-100">
               {item.name}
             </span>
           </li>

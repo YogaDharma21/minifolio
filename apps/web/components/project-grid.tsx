@@ -31,7 +31,7 @@ export function ProjectGrid() {
             key={project.href}
             href={project.href}
             data-reveal
-            className="group block overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20"
+            className="group block overflow-hidden rounded-2xl border border-border bg-card shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)] transition-colors hover:border-border/80"
           >
             <div className="overflow-hidden">
               {project.title === "FocusTrackers" ? (
@@ -41,7 +41,7 @@ export function ProjectGrid() {
               ) : project.title === "PocketChecker" ? (
                 <PocketCardPreview />
               ) : (
-                <div className="aspect-[4/3] w-full bg-zinc-950 sm:aspect-[16/9] lg:aspect-[21/10]" />
+                <div className="aspect-[4/3] w-full bg-background sm:aspect-[16/9] lg:aspect-[21/10]" />
               )}
             </div>
             <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5">

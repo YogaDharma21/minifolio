@@ -16,7 +16,7 @@ export function Navbar() {
     <header className="sticky top-4 z-50">
       <nav
         aria-label="Main"
-        className="rounded-full border border-white/10 bg-zinc-950/80 px-6 py-3 backdrop-blur"
+        className="rounded-full border border-border bg-card/90 px-6 py-3 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)] backdrop-blur"
       >
         <div className="flex items-center justify-between gap-4">
           <Link href="/" className="truncate text-sm">
@@ -55,14 +55,14 @@ export function Navbar() {
         </div>
       </nav>
       {open && (
-        <div className="mt-2 rounded-2xl border border-white/10 bg-zinc-950 p-2 md:hidden">
+        <div className="mt-2 rounded-2xl border border-border bg-card p-2 shadow-[0_28px_56px_-40px_rgba(0,0,0,0.9)] md:hidden">
           <ul className="flex flex-col">
             {links.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-xl px-4 py-3 text-sm font-medium text-foreground hover:bg-white/5"
+                  className="block rounded-xl px-4 py-3 text-sm font-medium text-foreground hover:bg-surface"
                 >
                   {link.label}
                 </Link>
