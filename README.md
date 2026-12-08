@@ -1,6 +1,6 @@
-# shadcn/ui monorepo template
+# MiniFolio
 
-This is a Next.js monorepo template with shadcn/ui.
+Personal portfolio web application built with Next.js and shadcn/ui.
 
 ## Adding components
 

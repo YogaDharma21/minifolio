@@ -15,7 +15,7 @@ const fontMono = Geist_Mono({
 })
 
 export const metadata = {
-  title: "Yoga Dharma Portfolio",
+  title: "Yoga Dharma MiniFolio",
   description: "Yoga Dharma, Software Engineer from Bali, Indonesia.",
 };
 
