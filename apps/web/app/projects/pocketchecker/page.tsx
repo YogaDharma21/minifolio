@@ -9,7 +9,7 @@ import { PocketRoutinesCard } from "@/components/pocket-routines-card";
 import { PocketScheduleCard } from "@/components/pocket-schedule-card";
 
 export const metadata = {
-  title: "PocketChecker - Yoga Dharma Portfolio",
+  title: "PocketChecker - Yoga Dharma MiniFolio",
 };
 
 const stack = ["Next.js", "Electron", "Expo"];

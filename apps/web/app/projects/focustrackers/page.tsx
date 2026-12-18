@@ -11,7 +11,7 @@ import { FocusMusicCard } from "@/components/focus-music-card";
 import { FocusStatsCard } from "@/components/focus-stats-card";
 
 export const metadata = {
-  title: "FocusTrackers - Yoga Dharma Portfolio",
+  title: "FocusTrackers - Yoga Dharma MiniFolio",
 };
 
 const stack = ["Next.js", "Electron", "Expo"];

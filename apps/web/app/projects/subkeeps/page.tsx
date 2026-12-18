@@ -11,7 +11,7 @@ import { SubCalendarCard } from "@/components/sub-calendar-card";
 import { SubStatsCard } from "@/components/sub-stats-card";
 
 export const metadata = {
-  title: "SubKeeps - Yoga Dharma Portfolio",
+  title: "SubKeeps - Yoga Dharma MiniFolio",
 };
 
 const stack = ["Next.js", "Expo"];

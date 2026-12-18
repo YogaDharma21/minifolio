@@ -4,7 +4,7 @@ import { Experience } from "@/components/experience";
 import { Footer } from "@/components/footer";
 
 export const metadata = {
-  title: "About - Yoga Dharma Portfolio",
+  title: "About - Yoga Dharma MiniFolio",
 };
 
 export default function AboutPage() {
